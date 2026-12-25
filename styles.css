@@ -156,6 +156,8 @@ code{font-family:var(--mono);font-size:.86em;background:var(--paper-2);border-ra
 
 /* about */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:64px;align-items:start}
+.founder{display:block;width:280px;max-width:100%;margin-top:22px;border-radius:12px;overflow:hidden;background:var(--navy-deep);border:1px solid var(--line-strong);box-shadow:0 1px 2px rgba(14,23,38,.08),0 12px 32px -12px rgba(14,23,38,.35)}
+.founder img{display:block;width:100%;height:auto;aspect-ratio:1/1}
 .about-lead p{font-size:18px;margin-bottom:14px}
 .about-lead .where{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
 .cv{margin:0;border-top:1px solid var(--ink)}
@@ -222,6 +224,7 @@ footer.site a:hover{color:var(--ink);text-decoration:underline}
   .steps{grid-template-columns:1fr;row-gap:28px}
   .tier{padding:26px 22px}
   .cv div{grid-template-columns:1fr;gap:4px}
+  .founder{width:200px;margin-top:18px}
   .contact .ctas .btn{width:100%}
 }
 
