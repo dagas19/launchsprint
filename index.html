@@ -295,7 +295,7 @@
     <p>Send me the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
     <div class="ctas">
       <!-- HOOKUP (email): swap to mailto:hello@launchsprint.dev once the domain email is set up -->
-      <a class="btn btn-primary" href="mailto:Dovydas.Savickas.dev@gmail.com?subject=48-hour%20audit%20request">Email me to book - $750</a>
+      <a class="btn btn-primary" data-book href="https://mail.google.com/mail/?view=cm&fs=1&to=Dovydas.Savickas.dev@gmail.com&su=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Email me to book - $750</a>
       <a class="btn btn-ghost" href="./sample-audit.html">See the sample report first</a>
     </div>
     <!-- HOOKUP (Upwork): add the Upwork profile / catalog link here once it is live -->
@@ -311,5 +311,117 @@
     <span><a href="./sample-audit.html">Sample audit report</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></span>
   </div>
 </footer>
+
+<dialog id="book-dialog" class="book-dialog" aria-labelledby="book-title">
+  <button type="button" class="book-x" data-book-close aria-label="Close">&times;</button>
+  <span class="eyebrow">Book the 48-hour audit</span>
+  <h2 id="book-title">Email me to book - $750</h2>
+  <p class="book-lead">Send the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
+  <p class="book-email" id="book-email">Dovydas.Savickas.dev@gmail.com</p>
+  <div class="book-actions">
+    <a class="btn btn-primary" id="book-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=Dovydas.Savickas.dev@gmail.com&su=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Open in Gmail</a>
+    <a class="btn btn-secondary" id="book-mailto" href="mailto:Dovydas.Savickas.dev@gmail.com?subject=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C">Open Mail App</a>
+    <button type="button" class="btn btn-secondary" id="book-copy-email" data-copy="email">Copy Email Address</button>
+    <button type="button" class="btn btn-secondary" id="book-copy-msg" data-copy="message">Copy Prefilled Message</button>
+  </div>
+  <p class="book-status" id="book-status" role="status" aria-live="polite"></p>
+</dialog>
+<script>
+(function () {
+  var EMAIL = 'Dovydas.Savickas.dev@gmail.com';
+  var SUBJECT = '48-hour audit request';
+  var BODY = "Hi Dovydas,\n\nI'd like to book the 48-hour audit ($750).\n\nApp link:\nLaunch date:\n\nThanks,";
+  var dlg = document.getElementById("book-dialog");
+  if (!dlg) return;
+  var status = document.getElementById("book-status");
+  var lastFocus = null;
+  function messageText() {
+    return "To: " + EMAIL + "\nSubject: " + SUBJECT + "\n\n" + BODY;
+  }
+  function openBook(trigger) {
+    lastFocus = trigger || document.activeElement;
+    status.textContent = "";
+    if (typeof dlg.showModal === "function") {
+      if (!dlg.open) dlg.showModal();
+    } else {
+      dlg.setAttribute("open", "");
+    }
+    var first = document.getElementById("book-gmail");
+    if (first) first.focus();
+  }
+  function closeBook() {
+    if (typeof dlg.close === "function" && dlg.open) dlg.close();
+    else dlg.removeAttribute("open");
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn, label) {
+    function done(ok) {
+      if (ok) {
+        var old = btn.getAttribute("data-label") || btn.textContent;
+        btn.setAttribute("data-label", old);
+        btn.textContent = "Copied!";
+        btn.classList.add("is-copied");
+        status.textContent = label + " copied.";
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () {
+          btn.textContent = btn.getAttribute("data-label");
+          btn.classList.remove("is-copied");
+        }, 1800);
+      } else {
+        status.textContent = "Copy failed. Select the address above and copy it manually.";
+      }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a");
+    if (a && dlg.contains(a) && (a.getAttribute("href") || "").indexOf("mailto:") === 0) { return; }
+    if (a) {
+      var href = a.getAttribute("href") || "";
+      var isMail = href.indexOf("mailto:") === 0;
+      var isBook = a.hasAttribute("data-book");
+      if (isMail || isBook) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openBook(a);
+        return;
+      }
+    }
+    if (e.target.closest && e.target.closest("[data-book-close]")) { closeBook(); return; }
+    var copyBtn = e.target.closest && e.target.closest("[data-copy]");
+    if (copyBtn) {
+      var kind = copyBtn.getAttribute("data-copy");
+      if (kind === "email") copyText(EMAIL, copyBtn, "Email address");
+      else copyText(messageText(), copyBtn, "Prefilled message");
+    }
+  });
+  dlg.addEventListener("click", function (e) {
+    if (e.target === dlg) closeBook();
+  });
+  dlg.addEventListener("cancel", function (e) {
+    e.preventDefault();
+    closeBook();
+  });
+  if (location.hash === "#book") openBook(null);
+})();
+</script>
+
 </body>
 </html>
