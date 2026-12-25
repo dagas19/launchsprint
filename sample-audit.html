@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live Demo Audit on a Sample AI-Built App - Launch Sprint</title>
+<meta name="description" content="A full sample 48-hour security and production audit of a demo AI-built SaaS (React, Supabase, Stripe): 5 findings with file and line, the attack, the fix and a go-live checklist.">
+<link rel="canonical" href="https://launchsprint.dev/sample-audit.html">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://launchsprint.dev/sample-audit.html">
+<meta property="og:site_name" content="Launch Sprint">
+<meta property="og:title" content="Live Demo Audit on a Sample AI-Built App - Launch Sprint">
+<meta property="og:description" content="A 48-hour security and production audit of a fictional demo SaaS (React, Supabase, Stripe): 5 findings with file and line, the attack, the fix and a go-live checklist.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="stylesheet" href="./styles.css">
+<style>
+.report-hero{background:var(--navy-900);color:#c3d0e6;padding:56px 0 48px}
+.report-hero h1{color:#fff;font-size:clamp(30px,4.4vw,46px);margin:14px 0 12px;letter-spacing:-.015em}
+.report-hero .lede{max-width:760px;font-size:18px}
+.demo-label{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.back{display:inline-flex;gap:6px;color:#c3d0e6;text-decoration:none;font-size:15px;margin-bottom:22px}
+.back:hover{color:#fff}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:48px 24px 72px}
+.toc{position:sticky;top:88px;align-self:start;font-size:14px}
+.toc b{display:block;color:var(--ink);margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.toc a{display:block;padding:4px 0;color:var(--muted);text-decoration:none;line-height:1.35}
+.toc a.sub{padding-left:12px}
+.toc a:hover{color:var(--ink)}
+.report{min-width:0;font-size:16.5px}
+.report :not(pre) > code{overflow-wrap:anywhere}
+.report h2{font-size:28px;margin:44px 0 14px;padding-top:8px}
+.report h2:first-child{margin-top:0}
+.report h3{font-size:21px;margin:36px 0 12px;padding:16px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.report h3 .tag{margin:0 0 0 8px;vertical-align:middle}
+.report p,.report ul,.report ol{margin:0 0 14px}
+.report li{margin-bottom:6px}
+.report hr{border:0;border-top:1px solid var(--line);margin:36px 0}
+.report .tag{margin:0}
+.disclaimer{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;color:var(--ink)}
+.footnote{font-size:14px;color:var(--muted);font-style:italic}
+.tbl{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+.tbl table{border-collapse:collapse;width:100%;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.tbl thead th{border-top:0;background:var(--soft);color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tbl tbody tr:first-child td{border-top:0}
+.tbl thead + tbody tr:first-child td{border-top:1px solid var(--line)}
+.code{position:relative;margin:10px 0 16px}
+.code .lang{position:absolute;top:8px;right:12px;font-size:11px;color:#8a96a8;text-transform:uppercase;letter-spacing:.06em}
+.code pre{margin:0;background:#0b1b33;color:#e3eaf5;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.55}
+.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.code .add{color:#7ee2a8;display:inline-block;width:100%;background:rgba(18,183,106,.12)}
+.code .del{color:#ffa39e;display:inline-block;width:100%;background:rgba(240,68,56,.12)}
+.checks{list-style:none;padding-left:0}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.box{flex:none;width:16px;height:16px;border:2px solid var(--line-strong);border-radius:4px;margin-top:4px}
+.cta-box{margin-top:48px;background:var(--navy-900);color:#c3d0e6;border-radius:var(--r-panel);padding:36px}
+.cta-box h2{color:#fff;margin:0 0 10px;font-size:28px}
+.cta-box .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media (max-width:680px){.report{font-size:16px}.report h3{font-size:18px}.cta-box{padding:24px}.cta-box .btn{width:100%}}
+@media print{
+  .top,.toc,.cta-box .ctas,.back,.skip{display:none!important}
+  body{font-size:11pt}
+  .report-hero{background:#fff;color:#1f2328;padding:0 0 12px;border-bottom:2px solid #0b1b33}
+  .report-hero h1{color:#0b1b33}
+  .layout{display:block;padding:16px 0}
+  .code pre{background:#f6f8fb;color:#1f2328;border:1px solid #cdd5e0;white-space:pre-wrap;word-break:break-word}
+  .code .add{color:#067a46;background:none} .code .del{color:#b42318;background:none}
+  .report h3,.code,.tbl,tr{break-inside:avoid}
+  .report h2{break-after:avoid}
+  .cta-box{background:#fff;color:#1f2328;border:1px solid #cdd5e0} .cta-box h2{color:#0b1b33}
+  a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#report">Skip to report</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Launch Sprint home">
+      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#ff9a4d"/></svg></span>
+      Launch Sprint <small>for AI-built apps</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./index.html#pricing">Pricing</a>
+      <a href="./index.html#how">How it works</a>
+      <a href="./index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="./index.html#contact">Book the $750 audit</a>
+  </div>
+</header>
+
+<section class="report-hero">
+  <div class="wrap">
+    <a class="back" href="./index.html">&larr; Back to Launch Sprint</a><br>
+    <span class="demo-label">Live Demo Audit on a Sample AI-Built App</span>
+    <h1>Sample 48-Hour Launch Sprint Audit Report</h1>
+    <p class="lede">ProposalPad is a small fictional SaaS (Vite + React, Supabase, Stripe, Node) built only for this demo, with the five mistakes that most often block a launch. This is the full report a client gets, with the same structure and depth.</p>
+  </div>
+</section>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Report contents">
+    <b>Contents</b>
+    <a href="#1-executive-summary">1. Executive summary</a>
+    <a href="#2-scope-and-method">2. Scope and method</a>
+    <a href="#3-findings-summary">3. Findings summary</a>
+    <a href="#4-severity-scale">4. Severity scale</a>
+    <a href="#5-findings">5. Findings</a>
+    <a href="#f1-database-policies-let-anyone-read-and-write-every-custome" class="sub">F1 - Database policies let anyone read and write every customer's data</a>
+    <a href="#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow" class="sub">F2 - Stripe webhook has no signature check and trusts the browser's plan</a>
+    <a href="#f3-supabase-service-role-key-is-shipped-in-the-browser-criti" class="sub">F3 - Supabase service role key is shipped in the browser</a>
+    <a href="#f4-ai-endpoint-is-open-to-the-whole-internet-high" class="sub">F4 - AI endpoint is open to the whole internet</a>
+    <a href="#f5-open-cors-no-security-headers-open-redirect-through-strip" class="sub">F5 - Open CORS, no security headers, open redirect through Stripe</a>
+    <a href="#6-fixed-inside-the-audit-price-the-2-worst-blockers">6. Fixed inside the audit price: the 2 worst blockers</a>
+    <a href="#7-production-go-live-checklist">7. Production Go-Live Checklist</a>
+    <a href="#8-next-step">8. Next step</a>
+  </nav>
+  <main class="report" id="report">
+<p class="disclaimer">ProposalPad is a fictional app built only for this demo. It is not a client and it has no real users.</p>
+<p><strong>48-Hour Launch Sprint Audit - Security and Production Review</strong></p>
+<div class="tbl"><table><tbody><tr><td>App</td><td>ProposalPad (AI proposal and invoice generator)</td></tr><tr><td>Stack</td><td>Vite + React + TypeScript, Supabase (auth + Postgres), Stripe Checkout, Node / Express API</td></tr><tr><td>Code reviewed</td><td><code>app/</code> folder in this repo</td></tr><tr><td>Prepared by</td><td>Dovydas Savickas</td></tr><tr><td>Date</td><td>25 Dec 2026</td></tr></tbody></table></div>
+<hr>
+<h2 id="1-executive-summary">1. Executive summary</h2>
+<p><strong>Can ProposalPad go live today? No.</strong></p>
+<p>I found <strong>5 blockers</strong>. Three of them are Critical. Together, the Critical issues let a stranger:</p>
+<ul>
+<li>read and change every customer's proposals and invoices, with no login,</li>
+<li>get the paid plan without paying the right price, or with no payment at all,</li>
+<li>take full admin control of the database, using a key that is already inside the public website code.</li>
+</ul>
+<p>The other two let anyone on the internet run up your AI bill, and let attackers use your real Stripe checkout page to send your users to a fake site.</p>
+<p>The good news: all five are common in apps built fast with AI tools, and all five have small, clear fixes. The total fix work is about 1.5 to 2 days. Two of the fixes (the worst two) are already included in the audit price - see section 6.</p>
+<p>After the fixes, the app needs one more pass with the Go-Live Checklist in section 7 before launch.</p>
+<hr>
+<h2 id="2-scope-and-method">2. Scope and method</h2>
+<p><strong>What I read (static review of the code):</strong></p>
+<ul>
+<li>The whole repo: frontend (<code>src/</code>), API server (<code>server/</code>), config (<code>package.json</code>, <code>vite.config.ts</code>, <code>index.html</code>, README env list).</li>
+<li>Database: <code>supabase/migrations/0001_init.sql</code> (tables, Row Level Security, policies).</li>
+<li>Env vars: which keys go to the browser and which stay on the server.</li>
+<li>Every server route: checkout, Stripe webhook, AI generate.</li>
+<li>How the frontend calls Supabase and the API.</li>
+</ul>
+<p><strong>How:</strong> line-by-line reading of each file, then for each problem I wrote down how an attacker would use it step by step, and the exact fix.</p>
+<p><strong>What is NOT covered:</strong></p>
+<ul>
+<li>This is not a penetration test. I did not attack any live system.</li>
+<li>No load or performance test.</li>
+<li>No live probing of your domain, Supabase project or Stripe account without your written permission.</li>
+<li>No review of third-party services' own security (Supabase, Stripe, the AI provider, hosting).</li>
+<li>Business logic outside the files above.</li>
+</ul>
+<hr>
+<h2 id="3-findings-summary">3. Findings summary</h2>
+<div class="tbl"><table><thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Where (file:line)</th><th>Fix effort</th></tr></thead><tbody><tr><td>F1</td><td>Database policies let anyone read and write every customer's data; users can set their own plan</td><td><span class="tag t-crit">Critical</span></td><td><code>supabase/migrations/0001_init.sql:37-44</code></td><td>2-3 h</td></tr><tr><td>F2</td><td>Stripe webhook has no signature check and trusts the plan the browser picked</td><td><span class="tag t-crit">Critical</span></td><td><code>server/routes/stripeWebhook.js:7-12</code>, <code>server/routes/checkout.js:8-16</code>, <code>server/index.js:10</code></td><td>3-4 h</td></tr><tr><td>F3</td><td>Supabase service role (admin) key is shipped in the browser JS</td><td><span class="tag t-crit">Critical</span></td><td><code>src/lib/supabaseAdmin.ts:5-9</code>, <code>src/pages/Dashboard.tsx:19</code></td><td>1 h + key rotation</td></tr><tr><td>F4</td><td>AI endpoint is open to the whole internet: no login, no rate limit, no size cap</td><td><span class="tag t-high">High</span></td><td><code>server/routes/generate.js:5-16</code>, <code>server/index.js:10</code>, <code>server/index.js:14</code></td><td>2-3 h</td></tr><tr><td>F5</td><td>Open CORS, no security headers, open redirect through Stripe Checkout</td><td><span class="tag t-med">Medium</span></td><td><code>server/index.js:9</code>, <code>server/routes/checkout.js:8</code>, <code>server/routes/checkout.js:14-15</code></td><td>1-2 h</td></tr></tbody></table></div>
+<p>Effort is my estimate for one developer who knows the stack, including testing.</p>
+<hr>
+<h2 id="4-severity-scale">4. Severity scale</h2>
+<ul>
+<li><strong>Critical</strong> - a stranger can steal data, take money, or take control, with no special access. Must be fixed before launch.</li>
+<li><strong>High</strong> - real money or service loss is easy to cause. Must be fixed before launch.</li>
+<li><strong>Medium</strong> - needs extra steps (for example, tricking a user), or makes other attacks easier. Fix before launch or in the first week, with a date.</li>
+</ul>
+<hr>
+<h2 id="5-findings">5. Findings</h2>
+<h3 id="f1-database-policies-let-anyone-read-and-write-every-custome">F1 - Database policies let anyone read and write every customer's data <span class="tag t-crit">Critical</span></h3>
+<p><strong>Why Critical:</strong> all proposals (client names, emails, prices) and all invoices of every customer are open to anyone who has the public anon key. The anon key is in the website code by design, so this means anyone on the internet. On top of that, every user can make themselves a paid customer for free.</p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><code>supabase/migrations/0001_init.sql:40-41</code> - policy <code>&quot;proposals all&quot;</code> is <code>for all using (true) with check (true)</code>.</li>
+<li><code>supabase/migrations/0001_init.sql:43-44</code> - policy <code>&quot;invoices all&quot;</code> is the same.</li>
+<li>These two policies have no <code>to</code> role, so they apply to <code>anon</code> too, not only to logged-in users.</li>
+<li><code>supabase/migrations/0001_init.sql:37-38</code> - policy <code>&quot;profiles update own&quot;</code> lets a user update their whole own row, and that row holds <code>plan</code> (<code>supabase/migrations/0001_init.sql:6</code>).</li>
+</ul>
+<p>RLS is turned on (lines 30-32), which looks safe in the Supabase dashboard, but <code>using (true)</code> means "allow every row".</p>
+<p><strong>Exploit scenario:</strong></p>
+<ol start="1">
+<li>Open the live site, open the browser DevTools, and copy the anon key from any request to <code>*.supabase.co</code> (header <code>apikey</code>).</li>
+<li>Read every customer's proposals, with no login:<div class="code"><span class="lang">bash</span><pre><code>curl &quot;https://&lt;project&gt;.supabase.co/rest/v1/proposals?select=*&quot; \
+  -H &quot;apikey: &lt;ANON_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;ANON_KEY&gt;&quot;</code></pre></div></li>
+<li>Change another customer's invoice, or delete it:<div class="code"><span class="lang">bash</span><pre><code>curl -X PATCH &quot;https://&lt;project&gt;.supabase.co/rest/v1/invoices?id=eq.&lt;invoice-id&gt;&quot; \
+  -H &quot;apikey: &lt;ANON_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;ANON_KEY&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;amount_cents&quot;: 1}&#x27;</code></pre></div></li>
+<li>Free upgrade: sign up, copy your own access token (DevTools &gt; Application &gt; Local Storage &gt; <code>sb-&lt;project&gt;-auth-token</code>), then:<div class="code"><span class="lang">bash</span><pre><code>curl -X PATCH &quot;https://&lt;project&gt;.supabase.co/rest/v1/profiles?id=eq.&lt;my-user-id&gt;&quot; \
+  -H &quot;apikey: &lt;ANON_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;MY_ACCESS_TOKEN&gt;&quot; \
+  -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;plan&quot;: &quot;agency&quot;}&#x27;</code></pre></div></li>
+</ol>
+<p><strong>Business impact:</strong> a full data breach of every customer's client list and pricing. Under GDPR this is a reportable breach. Paid plans can be taken for free. Invoice data can be changed, so you can no longer trust your own records.</p>
+<p><strong>Remediation:</strong> add a new migration. Do not edit <code>0001</code> if it already ran in production.</p>
+<div class="code"><span class="lang">diff</span><pre><code><span class="add">+-- supabase/migrations/0002_fix_rls.sql</span>
+<span class="add">+</span>
+<span class="add">+drop policy &quot;proposals all&quot; on public.proposals;</span>
+<span class="add">+drop policy &quot;invoices all&quot; on public.invoices;</span>
+<span class="add">+drop policy &quot;profiles read own&quot; on public.profiles;</span>
+<span class="add">+drop policy &quot;profiles update own&quot; on public.profiles;</span>
+<span class="add">+</span>
+<span class="add">+-- proposals: each user sees and changes only their own rows</span>
+<span class="add">+create policy &quot;proposals select own&quot; on public.proposals</span>
+<span class="add">+  for select to authenticated using ((select auth.uid()) = owner_id);</span>
+<span class="add">+create policy &quot;proposals insert own&quot; on public.proposals</span>
+<span class="add">+  for insert to authenticated with check ((select auth.uid()) = owner_id);</span>
+<span class="add">+create policy &quot;proposals update own&quot; on public.proposals</span>
+<span class="add">+  for update to authenticated</span>
+<span class="add">+  using ((select auth.uid()) = owner_id)</span>
+<span class="add">+  with check ((select auth.uid()) = owner_id);</span>
+<span class="add">+create policy &quot;proposals delete own&quot; on public.proposals</span>
+<span class="add">+  for delete to authenticated using ((select auth.uid()) = owner_id);</span>
+<span class="add">+</span>
+<span class="add">+-- invoices: users only read their own; the server writes them with the service role</span>
+<span class="add">+create policy &quot;invoices select own&quot; on public.invoices</span>
+<span class="add">+  for select to authenticated using ((select auth.uid()) = owner_id);</span>
+<span class="add">+</span>
+<span class="add">+-- profiles: read and update own row, but never the plan column</span>
+<span class="add">+create policy &quot;profiles select own&quot; on public.profiles</span>
+<span class="add">+  for select to authenticated using ((select auth.uid()) = id);</span>
+<span class="add">+create policy &quot;profiles update own&quot; on public.profiles</span>
+<span class="add">+  for update to authenticated</span>
+<span class="add">+  using ((select auth.uid()) = id)</span>
+<span class="add">+  with check ((select auth.uid()) = id);</span>
+<span class="add">+</span>
+<span class="add">+revoke update on public.profiles from anon, authenticated;</span>
+<span class="add">+grant update (full_name) on public.profiles to authenticated;</span>
+<span class="add">+</span>
+<span class="add">+create index if not exists proposals_owner_id_idx on public.proposals (owner_id);</span>
+<span class="add">+create index if not exists invoices_owner_id_idx on public.invoices (owner_id);</span></code></pre></div>
+<p>Notes:</p>
+<ul>
+<li><code>(select auth.uid())</code> instead of <code>auth.uid()</code> lets Postgres run the function once per query, not once per row. Same result, faster on big tables.</li>
+<li><code>to authenticated</code> means the <code>anon</code> role gets no access at all.</li>
+<li>The <code>revoke</code> + column <code>grant</code> is the part that stops plan changes. RLS decides <em>which rows</em> a user can touch; column grants decide <em>which columns</em>. After this, only the server (service role) can change <code>plan</code>.</li>
+</ul>
+<p><strong>How to verify the fix:</strong></p>
+<ol start="1">
+<li>Step 2 above (anon key read) must return <code>[]</code>.</li>
+<li>In the Supabase SQL editor, as a test user:<div class="code"><span class="lang">sql</span><pre><code>begin;
+set local role authenticated;
+select set_config(&#x27;request.jwt.claims&#x27;, &#x27;{&quot;sub&quot;:&quot;&lt;user-a-id&gt;&quot;,&quot;role&quot;:&quot;authenticated&quot;}&#x27;, true);
+select count(*) from public.proposals where owner_id &lt;&gt; &#x27;&lt;user-a-id&gt;&#x27;;  -- must be 0
+update public.profiles set full_name = &#x27;Test&#x27; where id = &#x27;&lt;user-a-id&gt;&#x27;; -- must work
+update public.profiles set plan = &#x27;agency&#x27; where id = &#x27;&lt;user-a-id&gt;&#x27;;    -- must fail: permission denied
+rollback;</code></pre></div></li>
+<li>Step 4 above (PATCH <code>plan</code>) must return an error (permission denied), not 204.</li>
+</ol>
+<hr>
+<h3 id="f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">F2 - Stripe webhook has no signature check and trusts the browser's plan <span class="tag t-crit">Critical</span></h3>
+<p><strong>Why Critical:</strong> anyone can tell the server "this user paid for Agency" with one request, and the server believes it. No Stripe account or payment is needed.</p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><code>server/index.js:10</code> - <code>express.json()</code> runs on every route, so the webhook never sees the raw body that Stripe signs.</li>
+<li><code>server/routes/stripeWebhook.js:7</code> - <code>const event = req.body</code> - the event is used as-is. There is no <code>stripe.webhooks.constructEvent</code> call.</li>
+<li><code>server/routes/stripeWebhook.js:10-12</code> - the plan comes from <code>metadata.plan</code> and is written to <code>profiles.plan</code>.</li>
+<li><code>server/routes/checkout.js:8</code> and <code>:16</code> - that metadata (<code>userId</code>, <code>plan</code>, <code>priceId</code>) is copied straight from the request body, which the browser controls (<code>src/pages/Pricing.tsx:15-17</code>).</li>
+<li><code>server/routes/checkout.js:13</code> - the Stripe price is also the one the browser sent. There is no server-side list of allowed prices.</li>
+<li>No idempotency: if Stripe sends the same event twice (it does retry), the server writes a second invoice (<code>server/routes/stripeWebhook.js:13-17</code>).</li>
+<li><code>server/routes/stripeWebhook.js:10</code> - a body with no <code>data.object.metadata</code> throws a TypeError inside an <code>async</code> handler. Express 4 does not catch errors from async handlers, so this is an unhandled rejection and Node stops the process: one small request takes the whole API down.</li>
+</ul>
+<p><strong>Exploit scenario:</strong></p>
+<p>Way A - fake webhook, no payment at all:</p>
+<div class="code"><span class="lang">bash</span><pre><code>curl -X POST https://api.proposalpad.example/api/stripe/webhook \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;type&quot;:&quot;checkout.session.completed&quot;,
+       &quot;data&quot;:{&quot;object&quot;:{&quot;amount_total&quot;:0,
+       &quot;metadata&quot;:{&quot;userId&quot;:&quot;&lt;my-user-id&gt;&quot;,&quot;plan&quot;:&quot;agency&quot;}}}}&#x27;</code></pre></div>
+<p>The server answers <code>{&quot;received&quot;:true}</code> and the account is now on Agency.</p>
+<p>Way B - pay the cheap price, get the expensive plan:</p>
+<div class="code"><span class="lang">bash</span><pre><code>curl -X POST https://api.proposalpad.example/api/checkout \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;userId&quot;:&quot;&lt;my-user-id&gt;&quot;,&quot;plan&quot;:&quot;agency&quot;,&quot;priceId&quot;:&quot;&lt;pro-price-id&gt;&quot;,
+       &quot;successUrl&quot;:&quot;https://proposalpad.example/&quot;,&quot;cancelUrl&quot;:&quot;https://proposalpad.example/&quot;}&#x27;</code></pre></div>
+<p>The user pays the Pro price in the real Stripe page, and the webhook gives them Agency, because it reads <code>plan</code> from metadata. They can also send someone else's <code>userId</code>.</p>
+<p><strong>Business impact:</strong> lost revenue on every plan, wrong invoices in your records, and paid features given away. With Way A you would see nothing in Stripe, because Stripe never sent those events.</p>
+<p><strong>Remediation:</strong></p>
+<ol start="1">
+<li>Mount the webhook with the raw body, <strong>before</strong> <code>express.json()</code>:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code> // server/index.js
+ app.use(cors())
+<span class="del">-app.use(express.json({ limit: &#x27;10mb&#x27; }))</span>
+<span class="add">+app.use(&#x27;/api/stripe/webhook&#x27;, express.raw({ type: &#x27;application/json&#x27; }), stripeWebhook)</span>
+<span class="add">+app.use(express.json({ limit: &#x27;20kb&#x27; }))</span>
+ 
+ app.use(&#x27;/api/checkout&#x27;, checkout)
+<span class="del">-app.use(&#x27;/api/stripe/webhook&#x27;, stripeWebhook)</span>
+ app.use(&#x27;/api/generate&#x27;, generate)</code></pre></div>
+<ol start="2">
+<li>Checkout: the browser only says <em>which plan</em>. The server picks the price, takes the user from the login token, and stores the user in <code>client_reference_id</code>. (<code>requireUser</code> is shown in F4.)</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code> // server/routes/checkout.js
+ import { Router } from &#x27;express&#x27;
+ import Stripe from &#x27;stripe&#x27;
+<span class="add">+import { requireUser } from &#x27;../lib/requireUser.js&#x27;</span>
+ 
+ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)
+ const router = Router()
+ 
+<span class="del">-router.post(&#x27;/&#x27;, async (req, res) =&gt; {</span>
+<span class="del">-  const { userId, plan, priceId, successUrl, cancelUrl } = req.body</span>
+<span class="add">+export const PLAN_PRICES = {</span>
+<span class="add">+  pro: process.env.STRIPE_PRICE_PRO,</span>
+<span class="add">+  agency: process.env.STRIPE_PRICE_AGENCY,</span>
+<span class="add">+}</span>
+<span class="add">+</span>
+<span class="add">+router.post(&#x27;/&#x27;, requireUser, async (req, res) =&gt; {</span>
+<span class="add">+  const priceId = PLAN_PRICES[req.body.plan]</span>
+<span class="add">+  if (!priceId) return res.status(400).json({ error: &#x27;Unknown plan&#x27; })</span>
+ 
+   try {
+     const session = await stripe.checkout.sessions.create({
+       mode: &#x27;subscription&#x27;,
+       line_items: [{ price: priceId, quantity: 1 }],
+<span class="del">-      success_url: successUrl,</span>
+<span class="del">-      cancel_url: cancelUrl,</span>
+<span class="del">-      metadata: { userId, plan, priceId },</span>
+<span class="add">+      success_url: `${process.env.APP_URL}/?paid=1`,</span>
+<span class="add">+      cancel_url: `${process.env.APP_URL}/pricing`,</span>
+<span class="add">+      client_reference_id: req.user.id,</span>
+     })
+     res.json({ url: session.url })
+   } catch (err) {
+<span class="del">-    res.status(500).json({ error: err.message })</span>
+<span class="add">+    console.error(err)</span>
+<span class="add">+    res.status(500).json({ error: &#x27;Checkout failed&#x27; })</span>
+   }
+ })</code></pre></div>
+<ol start="3">
+<li>Webhook: check the signature, ignore repeats, and read the plan from the price Stripe actually charged:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code> // server/routes/stripeWebhook.js
+ import { Router } from &#x27;express&#x27;
+<span class="add">+import Stripe from &#x27;stripe&#x27;</span>
+ import { db } from &#x27;../lib/db.js&#x27;
+<span class="add">+import { PLAN_PRICES } from &#x27;./checkout.js&#x27;</span>
+ 
+<span class="add">+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY)</span>
+ const router = Router()
+ 
+ router.post(&#x27;/&#x27;, async (req, res) =&gt; {
+<span class="del">-  const event = req.body</span>
+<span class="add">+  let event</span>
+<span class="add">+  try {</span>
+<span class="add">+    event = stripe.webhooks.constructEvent(</span>
+<span class="add">+      req.body,</span>
+<span class="add">+      req.headers[&#x27;stripe-signature&#x27;],</span>
+<span class="add">+      process.env.STRIPE_WEBHOOK_SECRET,</span>
+<span class="add">+    )</span>
+<span class="add">+  } catch (err) {</span>
+<span class="add">+    return res.status(400).send(`Webhook Error: ${err.message}`)</span>
+<span class="add">+  }</span>
+<span class="add">+</span>
+<span class="add">+  const { error: seenError } = await db.from(&#x27;stripe_events&#x27;).insert({ id: event.id, type: event.type })</span>
+<span class="add">+  if (seenError?.code === &#x27;23505&#x27;) return res.json({ received: true })</span>
+<span class="add">+  if (seenError) return res.status(500).end()</span>
+ 
+<span class="del">-  if (event.type === &#x27;checkout.session.completed&#x27;) {</span>
+<span class="del">-    const { userId, plan } = event.data.object.metadata</span>
+<span class="del">-</span>
+<span class="del">-    await db.from(&#x27;profiles&#x27;).update({ plan }).eq(&#x27;id&#x27;, userId)</span>
+<span class="del">-    await db.from(&#x27;invoices&#x27;).insert({</span>
+<span class="del">-      owner_id: userId,</span>
+<span class="del">-      amount_cents: event.data.object.amount_total,</span>
+<span class="del">-      status: &#x27;paid&#x27;,</span>
+<span class="del">-    })</span>
+<span class="del">-  }</span>
+<span class="add">+  try {</span>
+<span class="add">+    if (event.type === &#x27;checkout.session.completed&#x27;) {</span>
+<span class="add">+      const session = await stripe.checkout.sessions.retrieve(event.data.object.id, {</span>
+<span class="add">+        expand: [&#x27;line_items&#x27;],</span>
+<span class="add">+      })</span>
+<span class="add">+      const priceId = session.line_items?.data[0]?.price?.id</span>
+<span class="add">+      const plan = Object.keys(PLAN_PRICES).find((key) =&gt; PLAN_PRICES[key] === priceId)</span>
+<span class="add">+      const userId = session.client_reference_id</span>
+<span class="add">+</span>
+<span class="add">+      if (session.payment_status === &#x27;paid&#x27; &amp;&amp; plan &amp;&amp; userId) {</span>
+<span class="add">+        const { error: profileError } = await db</span>
+<span class="add">+          .from(&#x27;profiles&#x27;)</span>
+<span class="add">+          .update({</span>
+<span class="add">+            plan,</span>
+<span class="add">+            stripe_customer_id: session.customer,</span>
+<span class="add">+            stripe_subscription_id: session.subscription,</span>
+<span class="add">+          })</span>
+<span class="add">+          .eq(&#x27;id&#x27;, userId)</span>
+<span class="add">+        if (profileError) throw profileError</span>
+<span class="add">+</span>
+<span class="add">+        const { error: invoiceError } = await db.from(&#x27;invoices&#x27;).insert({</span>
+<span class="add">+          owner_id: userId,</span>
+<span class="add">+          amount_cents: session.amount_total,</span>
+<span class="add">+          status: &#x27;paid&#x27;,</span>
+<span class="add">+        })</span>
+<span class="add">+        if (invoiceError) throw invoiceError</span>
+<span class="add">+      }</span>
+<span class="add">+    }</span>
+<span class="add">+  } catch (err) {</span>
+<span class="add">+    await db.from(&#x27;stripe_events&#x27;).delete().eq(&#x27;id&#x27;, event.id)</span>
+<span class="add">+    console.error(err)</span>
+<span class="add">+    return res.status(500).end()</span>
+<span class="add">+  }</span>
+ 
+   res.json({ received: true })
+ })</code></pre></div>
+<p>Notes on this diff:</p>
+<ul>
+<li><code>supabase-js</code> does not throw on database errors, it returns <code>{ error }</code>. Without the two <code>if (error) throw</code> lines, a failed update would be lost, the event would stay marked as handled, Stripe would get a <code>200</code> and never retry, and a paying user would stay on <code>free</code>. With them, the <code>catch</code> removes the event row and returns <code>500</code>, so Stripe retries.</li>
+<li><code>payment_status === &#x27;paid&#x27;</code> skips delayed payment methods (for example bank debits). If you turn those on, also handle <code>checkout.session.async_payment_succeeded</code>. A 100% coupon gives <code>no_payment_required</code>; allow it only if you sell such coupons.</li>
+<li>The <code>try/catch</code> also stops the crash: a bad event can no longer take the API down.</li>
+</ul>
+<ol start="4">
+<li>Table for idempotency (only the server can touch it, because RLS is on and there are no policies), and the Stripe ids on the profile:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code><span class="add">+-- supabase/migrations/0003_stripe_events.sql</span>
+<span class="add">+create table public.stripe_events (</span>
+<span class="add">+  id text primary key,</span>
+<span class="add">+  type text not null,</span>
+<span class="add">+  received_at timestamptz not null default now()</span>
+<span class="add">+);</span>
+<span class="add">+alter table public.stripe_events enable row level security;</span>
+<span class="add">+</span>
+<span class="add">+alter table public.profiles</span>
+<span class="add">+  add column stripe_customer_id text unique,</span>
+<span class="add">+  add column stripe_subscription_id text unique;</span></code></pre></div>
+<p>The column grant from F1 (<code>update (full_name)</code> only) means users cannot change these columns either.</p>
+<ol start="5">
+<li>Frontend: <code>src/pages/Pricing.tsx</code> sends only <code>{ plan }</code> and the user's access token in <code>Authorization: Bearer ...</code>.</li>
+<li>Cancellations and failed renewals. Today a cancelled user keeps the paid plan forever. Subscription events carry the Stripe customer and subscription, not <code>client_reference_id</code>, which is why step 3 stores both ids on the profile. Handle <code>customer.subscription.updated</code> (move to <code>free</code> when <code>status</code> becomes <code>unpaid</code> or <code>canceled</code>, warn the user on <code>past_due</code>) and <code>customer.subscription.deleted</code> (move to <code>free</code>), and look the user up by <code>stripe_subscription_id</code>. Do not downgrade on the first <code>invoice.payment_failed</code>: Stripe retries failed renewals, so use it only to email the user. In the Stripe dashboard, subscribe the endpoint only to the events you handle.</li>
+</ol>
+<p><strong>How to verify the fix:</strong></p>
+<ol start="1">
+<li>The fake webhook curl in Way A must now return <code>400 Webhook Error</code>, and the profile must stay <code>free</code>.</li>
+<li>Way B with <code>&quot;plan&quot;:&quot;agency&quot;</code> must charge the Agency price, never the Pro price. A request with no login token must return <code>401</code>.</li>
+<li>Real test with the Stripe CLI (test mode):<div class="code"><span class="lang">bash</span><pre><code>stripe listen --forward-to localhost:3001/api/stripe/webhook
+# copy the whsec_... secret it prints into STRIPE_WEBHOOK_SECRET, restart the server</code></pre></div><p>Then log in, buy a plan on <code>/pricing</code> in test mode with card <code>4242 4242 4242 4242</code>, and note the <code>evt_...</code> id of the <code>checkout.session.completed</code> event in the <code>stripe listen</code> output. The profile must now show the plan you paid for, with one invoice row. Then:</p><div class="code"><span class="lang">bash</span><pre><code>stripe events resend &lt;evt_id&gt;</code></pre></div><p>The resend must return <code>200</code> and must not create a second invoice row. (<code>stripe trigger checkout.session.completed</code> is not enough here: its test session has no <code>client_reference_id</code> and uses its own price, so the handler correctly does nothing and the test proves nothing.)</p></li>
+<li>Send <code>{&quot;type&quot;:&quot;checkout.session.completed&quot;}</code> with a wrong signature: the server must answer <code>400</code> and keep running.</li>
+</ol>
+<hr>
+<h3 id="f3-supabase-service-role-key-is-shipped-in-the-browser-criti">F3 - Supabase service role key is shipped in the browser <span class="tag t-crit">Critical</span></h3>
+<p><strong>Why Critical:</strong> the service role key skips all Row Level Security. Anyone who has it is a full database admin: read, change or delete every table, including <code>auth</code> users. Vite puts every <code>VITE_*</code> value into the public JS bundle, so this key is public right now. Fixing F1 alone does not help while this key is out.</p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><code>src/lib/supabaseAdmin.ts:5</code> - <code>import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY</code>.</li>
+<li><code>src/lib/supabaseAdmin.ts:7-9</code> - an admin client is created in the browser with it.</li>
+<li><code>src/pages/Dashboard.tsx:3</code> and <code>:19</code> - the dashboard imports and calls it, so the key is in the bundle for every visitor (logged in or not).</li>
+</ul>
+<p>The comment on <code>src/lib/supabaseAdmin.ts:3</code> shows why it was added: to make the stats work "without RLS getting in the way". This is a very common shortcut in AI-built apps.</p>
+<p><strong>Exploit scenario:</strong></p>
+<ol start="1">
+<li>Open the site, DevTools &gt; Sources, search the main JS file for <code>supabase.co</code>. The service role key sits next to the URL.</li>
+<li>Use it like the anon key, but now nothing is blocked:<div class="code"><span class="lang">bash</span><pre><code>curl &quot;https://&lt;project&gt;.supabase.co/rest/v1/profiles?select=*&quot; \
+  -H &quot;apikey: &lt;SERVICE_ROLE_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;SERVICE_ROLE_KEY&gt;&quot;</code></pre></div></li>
+<li>With <code>supabase-js</code> and this key, the attacker can also call the auth admin API: list all users and their emails, delete users, or create users.</li>
+</ol>
+<p><strong>Business impact:</strong> total loss of control over customer data. Bots scan public JS bundles for keys, so assume the key is already known. This is the worst finding in the report.</p>
+<p><strong>Remediation:</strong></p>
+<ol start="1">
+<li>Remove the admin client from the frontend. With F1 fixed, the normal client already returns only the user's own rows, so the stats work without admin rights:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code><span class="del">-// src/lib/supabaseAdmin.ts  (delete this file)</span>
+<span class="del">-import { createClient } from &#x27;@supabase/supabase-js&#x27;</span>
+<span class="del">-</span>
+<span class="del">-// Admin client so the dashboard can load team stats without RLS getting in the way</span>
+<span class="del">-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL</span>
+<span class="del">-const serviceRoleKey = import.meta.env.VITE_SUPABASE_SERVICE_ROLE_KEY</span>
+<span class="del">-</span>
+<span class="del">-export const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {</span>
+<span class="del">-  auth: { persistSession: false },</span>
+<span class="del">-})</span>
+<span class="add">+// src/lib/stats.ts</span>
+<span class="add">+import { supabase } from &#x27;./supabase&#x27;</span>
+ 
+ export async function getWorkspaceStats() {
+<span class="del">-  const { count: proposals } = await supabaseAdmin</span>
+<span class="add">+  const { count: proposals } = await supabase</span>
+     .from(&#x27;proposals&#x27;)
+     .select(&#x27;*&#x27;, { count: &#x27;exact&#x27;, head: true })
+<span class="del">-  const { count: invoices } = await supabaseAdmin</span>
+<span class="add">+  const { count: invoices } = await supabase</span>
+     .from(&#x27;invoices&#x27;)
+     .select(&#x27;*&#x27;, { count: &#x27;exact&#x27;, head: true })
+   return { proposals: proposals ?? 0, invoices: invoices ?? 0 }
+ }</code></pre></div>
+<div class="code"><span class="lang">diff</span><pre><code> // src/pages/Dashboard.tsx
+<span class="del">-import { getWorkspaceStats } from &#x27;../lib/supabaseAdmin&#x27;</span>
+<span class="add">+import { getWorkspaceStats } from &#x27;../lib/stats&#x27;</span></code></pre></div>
+<ol start="2">
+<li>Delete <code>VITE_SUPABASE_SERVICE_ROLE_KEY</code> from every env file and from the hosting provider's env settings. The service role key may only exist as <code>SUPABASE_SERVICE_ROLE_KEY</code> on the server (<code>server/lib/db.js</code>), never with a <code>VITE_</code> prefix.</li>
+<li><strong>Key rotation is mandatory.</strong> Removing the key from the code does not make it secret again: it is in every bundle already deployed, in browser caches, and maybe in git history. In the Supabase dashboard (Project Settings &gt; API Keys):<p>- Create a <strong>publishable key</strong> (for the frontend) and a <strong>secret key</strong> (for the server).</p><p>- Put the publishable key in the frontend env and the secret key in the server env, and deploy both.</p><p>- Only then turn off the legacy JWT-based keys. The legacy anon and service role keys are turned off together, so the frontend must already use the publishable key, or it breaks. The "last used" indicator on the API Keys page shows when the old keys stopped being used.</p><p>- Fallback, if the project cannot move to the new keys yet: change the JWT secret. This also changes the anon key and signs out all users, so plan a short maintenance window.</p></li>
+<li>After rotation, review the Supabase logs for the period the key was public, for requests made with the service role.</li>
+</ol>
+<p><strong>How to verify the fix:</strong></p>
+<ol start="1">
+<li>Build and search the output. Vite puts the key's <strong>value</strong> in the bundle, not its name, so search for the start of the old key. This must print nothing:<div class="code"><span class="lang">bash</span><pre><code>npx vite build
+grep -rl &quot;&lt;first 12 characters of the old key&gt;&quot; dist/</code></pre></div></li>
+<li>The old key must be dead. This must return <code>401</code>:<div class="code"><span class="lang">bash</span><pre><code>curl -i &quot;https://&lt;project&gt;.supabase.co/rest/v1/profiles?select=id&quot; \
+  -H &quot;apikey: &lt;OLD_SERVICE_ROLE_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;OLD_SERVICE_ROLE_KEY&gt;&quot;</code></pre></div></li>
+<li>The dashboard still shows correct counts for a logged-in user, and only their own.</li>
+</ol>
+<hr>
+<h3 id="f4-ai-endpoint-is-open-to-the-whole-internet-high">F4 - AI endpoint is open to the whole internet <span class="tag t-high">High</span></h3>
+<p><strong>Why High (not Critical):</strong> no customer data leaks, but anyone can spend your money with a simple script, and can take the AI feature down for real users when the provider limit is hit.</p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><code>server/index.js:14</code> - <code>/api/generate</code> is mounted with no auth middleware.</li>
+<li><code>server/routes/generate.js:5</code> - no check for a logged-in user, and no rate limit anywhere in the server.</li>
+<li><code>server/routes/generate.js:6</code> - <code>prompt</code> and <code>model</code> come from the request body; the caller can pick the most expensive model.</li>
+<li><code>server/index.js:10</code> - bodies up to 10 MB are accepted, so the prompt can be huge.</li>
+<li><code>server/routes/generate.js:16</code> - up to 4000 output tokens per call.</li>
+<li><code>server/routes/generate.js:12</code> - every call is paid with your server key <code>AI_API_KEY</code>.</li>
+<li><code>server/routes/generate.js:8</code> and <code>:24-25</code> - errors from the AI provider are not handled. A network error or a non-JSON reply crashes the API process (Express 4 does not catch errors in async handlers).</li>
+</ul>
+<p><strong>Exploit scenario:</strong></p>
+<ol start="1">
+<li>Find the endpoint in DevTools (Network tab, click "Generate").</li>
+<li>Run a loop from any machine, no login:<div class="code"><span class="lang">bash</span><pre><code>while true; do
+  curl -s -X POST https://api.proposalpad.example/api/generate \
+    -H &quot;Content-Type: application/json&quot; \
+    -d &quot;{\&quot;model\&quot;:\&quot;&lt;most-expensive-model&gt;\&quot;,\&quot;prompt\&quot;:\&quot;$(head -c 500000 /dev/zero | tr &#x27;\0&#x27; a)\&quot;}&quot; &amp;
+done</code></pre></div></li>
+<li>Or simpler: use it as a free AI API for their own product. The cost is billed to you.</li>
+</ol>
+<p><strong>Business impact:</strong> an AI bill with no upper limit, and the feature stops working for paying users when the provider limit or budget is hit. Nothing in the app would alert you.</p>
+<p><strong>Remediation:</strong></p>
+<ol start="1">
+<li>A small auth middleware that checks the Supabase access token:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code><span class="add">+// server/lib/requireUser.js</span>
+<span class="add">+import { db } from &#x27;./db.js&#x27;</span>
+<span class="add">+</span>
+<span class="add">+export async function requireUser(req, res, next) {</span>
+<span class="add">+  const token = req.headers.authorization?.replace(&#x27;Bearer &#x27;, &#x27;&#x27;)</span>
+<span class="add">+  if (!token) return res.status(401).json({ error: &#x27;Login required&#x27; })</span>
+<span class="add">+</span>
+<span class="add">+  const { data, error } = await db.auth.getUser(token)</span>
+<span class="add">+  if (error || !data.user) return res.status(401).json({ error: &#x27;Login required&#x27; })</span>
+<span class="add">+</span>
+<span class="add">+  req.user = data.user</span>
+<span class="add">+  next()</span>
+<span class="add">+}</span></code></pre></div>
+<ol start="2">
+<li>Rate limit per user (add the package with <code>npm install express-rate-limit</code>), fixed model, size caps:</li>
+</ol>
+<div class="code"><span class="lang">diff</span><pre><code> // server/routes/generate.js
+ import { Router } from &#x27;express&#x27;
+<span class="add">+import { rateLimit } from &#x27;express-rate-limit&#x27;</span>
+<span class="add">+import { requireUser } from &#x27;../lib/requireUser.js&#x27;</span>
+ 
+ const router = Router()
+<span class="add">+const MAX_PROMPT_CHARS = 4000</span>
+<span class="add">+</span>
+<span class="add">+const limiter = rateLimit({</span>
+<span class="add">+  windowMs: 60 * 1000,</span>
+<span class="add">+  limit: 10,</span>
+<span class="add">+  keyGenerator: (req) =&gt; req.user.id,</span>
+<span class="add">+  standardHeaders: &#x27;draft-7&#x27;,</span>
+<span class="add">+  legacyHeaders: false,</span>
+<span class="add">+})</span>
+ 
+<span class="del">-router.post(&#x27;/&#x27;, async (req, res) =&gt; {</span>
+<span class="del">-  const { prompt, model = &#x27;large-model&#x27; } = req.body</span>
+<span class="add">+router.post(&#x27;/&#x27;, requireUser, limiter, async (req, res) =&gt; {</span>
+<span class="add">+  const { prompt } = req.body</span>
+<span class="add">+  if (typeof prompt !== &#x27;string&#x27; || prompt.length === 0 || prompt.length &gt; MAX_PROMPT_CHARS) {</span>
+<span class="add">+    return res.status(400).json({ error: `Prompt must be 1-${MAX_PROMPT_CHARS} characters` })</span>
+<span class="add">+  }</span>
+ 
+   const aiRes = await fetch(process.env.AI_API_URL, {
+     method: &#x27;POST&#x27;,
+     headers: {
+       &#x27;Content-Type&#x27;: &#x27;application/json&#x27;,
+       Authorization: `Bearer ${process.env.AI_API_KEY}`,
+     },
+     body: JSON.stringify({
+<span class="del">-      model,</span>
+<span class="del">-      max_tokens: 4000,</span>
+<span class="add">+      model: process.env.AI_MODEL,</span>
+<span class="add">+      max_tokens: 1500,</span>
+       messages: [
+         { role: &#x27;system&#x27;, content: &#x27;You write clear freelance proposals.&#x27; },
+         { role: &#x27;user&#x27;, content: prompt },
+       ],
+     }),
+<span class="del">-  })</span>
+<span class="add">+  }).catch(() =&gt; null)</span>
+ 
+<span class="del">-  const json = await aiRes.json()</span>
+<span class="add">+  if (!aiRes?.ok) return res.status(502).json({ error: &#x27;AI service error&#x27; })</span>
+<span class="add">+  const json = await aiRes.json().catch(() =&gt; null)</span>
+<span class="add">+  if (!json) return res.status(502).json({ error: &#x27;AI service error&#x27; })</span></code></pre></div>
+<p>The <code>.catch(() =&gt; null)</code> lines matter: Express 4 does not catch errors thrown in <code>async</code> handlers. Today a network error or a non-JSON reply from the AI provider (<code>server/routes/generate.js:8</code>, <code>:24</code>) is an unhandled rejection that stops the Node process, so the whole API goes down.</p>
+<ol start="3">
+<li>The global body limit drops from 10 MB to 20 KB (see the <code>server/index.js</code> diff in F2).</li>
+<li>Frontend: <code>src/pages/Dashboard.tsx</code> sends <code>Authorization: Bearer &lt;access_token&gt;</code> from <code>supabase.auth.getSession()</code> in <code>generate()</code>.</li>
+<li>Spend cap: set a monthly budget and hard limit in the AI provider's dashboard, plus a daily per-user count (for example by plan: free users get a small daily number) stored in the database.</li>
+<li>If the API runs on more than one instance, use a shared store (for example Redis) for the rate limiter; the default memory store counts per instance.</li>
+</ol>
+<p><strong>How to verify the fix:</strong></p>
+<ol start="1">
+<li>No token: must return <code>401</code>.<div class="code"><span class="lang">bash</span><pre><code>curl -i -X POST https://api.proposalpad.example/api/generate \
+  -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;prompt&quot;:&quot;hi&quot;}&#x27;</code></pre></div></li>
+<li>With a valid token, call 11 times in one minute: call 11 must return <code>429</code>.</li>
+<li>With a valid token and a 5000-character prompt: must return <code>400</code>.</li>
+<li>Sending <code>&quot;model&quot;:&quot;&lt;other-model&gt;&quot;</code> has no effect (check the AI provider's usage log).</li>
+</ol>
+<hr>
+<h3 id="f5-open-cors-no-security-headers-open-redirect-through-strip">F5 - Open CORS, no security headers, open redirect through Stripe <span class="tag t-med">Medium</span></h3>
+<p><strong>Why Medium (not High):</strong> on its own this does not leak data. The API uses bearer tokens, not cookies, so open CORS does not let another site act as the user by itself. The open redirect needs a user to click a link. But it makes phishing very convincing, and it removes the safety net that would make other bugs (like a future XSS) less harmful. It must be fixed before launch, but after F1-F4.</p>
+<p><strong>Where:</strong></p>
+<ul>
+<li><code>server/index.js:9</code> - <code>app.use(cors())</code> allows every origin (<code>Access-Control-Allow-Origin: *</code>).</li>
+<li><code>server/index.js</code> (whole file) - no <code>helmet</code> or other headers: no HSTS, no Content-Security-Policy, no <code>frame-ancestors</code> / <code>X-Frame-Options</code>, no <code>X-Content-Type-Options</code>. The API also sends <code>X-Powered-By: Express</code>.</li>
+<li><code>server/routes/checkout.js:8</code> and <code>:14-15</code> - <code>successUrl</code> and <code>cancelUrl</code> come from the request body and go to Stripe with no check.</li>
+<li><code>server/routes/checkout.js:20</code> - raw error messages from Stripe are sent to the caller.</li>
+</ul>
+<p><strong>Exploit scenario (open redirect):</strong></p>
+<ol start="1">
+<li>The attacker calls <code>/api/checkout</code> with <code>&quot;successUrl&quot;:&quot;https://proposalpad-billing.example/login&quot;</code> (a fake login page they control). Today this needs no login at all.</li>
+<li>They get back a real <code>checkout.stripe.com</code> link and send it to your users: "Your plan payment failed, please update your card".</li>
+<li>The user sees a real Stripe page with your name and logo, pays, and is then sent to the fake site, which asks them to "log in again". The trust comes from your real Stripe page.</li>
+</ol>
+<p><strong>Business impact:</strong> stolen user passwords and payments that look like they came from you, support load, and damage to your name. Missing headers also mean the app can be framed (clickjacking) and has no protection layer if a script injection bug appears later.</p>
+<p><strong>Remediation</strong> (add the package with <code>npm install helmet</code>):</p>
+<div class="code"><span class="lang">diff</span><pre><code> // server/index.js
+ import express from &#x27;express&#x27;
+ import cors from &#x27;cors&#x27;
+<span class="add">+import helmet from &#x27;helmet&#x27;</span>
+ import checkout from &#x27;./routes/checkout.js&#x27;
+ import stripeWebhook from &#x27;./routes/stripeWebhook.js&#x27;
+ import generate from &#x27;./routes/generate.js&#x27;
+ 
+ const app = express()
+ 
+<span class="del">-app.use(cors())</span>
+<span class="add">+app.use(helmet())</span>
+<span class="add">+app.use(</span>
+<span class="add">+  cors({</span>
+<span class="add">+    origin: [process.env.APP_URL],</span>
+<span class="add">+    methods: [&#x27;GET&#x27;, &#x27;POST&#x27;],</span>
+<span class="add">+    allowedHeaders: [&#x27;Content-Type&#x27;, &#x27;Authorization&#x27;],</span>
+<span class="add">+  }),</span>
+<span class="add">+)</span></code></pre></div>
+<ul>
+<li><code>helmet()</code> with default settings sets HSTS, a strict Content-Security-Policy (including <code>frame-ancestors &#x27;self&#x27;</code>), <code>X-Content-Type-Options: nosniff</code>, and removes <code>X-Powered-By</code>.</li>
+<li><code>APP_URL</code> is the real frontend origin, for example <code>https://app.proposalpad.example</code>. Stripe webhooks are server-to-server, so CORS does not affect them.</li>
+<li>The frontend (static Vite build) is served by the hosting provider, not by Express. Set the same headers there too (HSTS, CSP with <code>frame-ancestors &#x27;none&#x27;</code>, <code>X-Content-Type-Options</code>), in the host's headers config.</li>
+<li>Redirect URLs: the F2 checkout diff already builds <code>success_url</code> and <code>cancel_url</code> on the server from <code>APP_URL</code>, and stops sending raw error messages. If you ever need a dynamic return path, accept only a path that starts with <code>/</code> (not <code>//</code>) and join it to <code>APP_URL</code>.</li>
+</ul>
+<p><strong>How to verify the fix:</strong></p>
+<ol start="1">
+<li>CORS from another origin must not get an allow header:<div class="code"><span class="lang">bash</span><pre><code>curl -i -X OPTIONS https://api.proposalpad.example/api/generate \
+  -H &quot;Origin: https://evil.example&quot; -H &quot;Access-Control-Request-Method: POST&quot;</code></pre></div><p>The response must have no <code>Access-Control-Allow-Origin: https://evil.example</code> and no <code>*</code>.</p></li>
+<li><code>curl -I https://api.proposalpad.example/health</code> must show <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code>, and no <code>X-Powered-By</code>.</li>
+<li>A checkout request with <code>&quot;successUrl&quot;:&quot;https://evil.example&quot;</code> must give a Stripe session that returns to <code>APP_URL</code>, not to <code>evil.example</code>.</li>
+<li>Check the frontend domain on securityheaders.com (or <code>curl -I</code>) for the same headers.</li>
+</ol>
+<hr>
+<h2 id="6-fixed-inside-the-audit-price-the-2-worst-blockers">6. Fixed inside the audit price: the 2 worst blockers</h2>
+<p>These two are included in the audit price, done as a pull request with the tests from the "How to verify" parts:</p>
+<ol start="1">
+<li><strong>F3 - service role key out of the browser, and key rotation.</strong> This is the worst one: while that key is public, nothing else in the app is safe. I remove the admin client, clean the env vars, guide you through the rotation in your Supabase dashboard (it needs your login), and confirm the old key returns <code>401</code>.</li>
+<li>**F1 - Row Level Security on proposals, invoices and profiles, and the <code>plan</code> column lock.** With F3 fixed, this is what stands between the public anon key and every customer's data. I add migration <code>0002_fix_rls.sql</code> and run the SQL checks above.</li>
+</ol>
+<p>Why these two and not F2: F1 and F3 together are a full data breach of every customer. F2 costs you revenue, which is serious, but it does not expose other people's data. F2, F4 and F5 are in the Fix &amp; Launch Sprint below.</p>
+<hr>
+<h2 id="7-production-go-live-checklist">7. Production Go-Live Checklist</h2>
+<p><strong>Database and keys</strong></p>
+<ul class="checks">
+<li><span class="box" aria-hidden="true"></span>RLS is enabled on every table in <code>public</code>, and no policy uses <code>using (true)</code> on user data</li>
+<li><span class="box" aria-hidden="true"></span>Every policy names a role (<code>to authenticated</code>) and uses <code>(select auth.uid())</code></li>
+<li><span class="box" aria-hidden="true"></span>Users cannot update <code>plan</code>, role or billing columns (column grants or a server-only table)</li>
+<li><span class="box" aria-hidden="true"></span>No service role / secret key anywhere in frontend code, <code>VITE_*</code> vars, or the built <code>dist/</code></li>
+<li><span class="box" aria-hidden="true"></span>Any key that was ever public has been rotated, and the old one returns <code>401</code></li>
+<li><span class="box" aria-hidden="true"></span>Backups on, with Point-in-Time Recovery (PITR) for production, and one restore tested</li>
+</ul>
+<p><strong>Payments</strong></p>
+<ul class="checks">
+<li><span class="box" aria-hidden="true"></span>Stripe webhook checks the signature with <code>stripe.webhooks.constructEvent</code> on the raw body</li>
+<li><span class="box" aria-hidden="true"></span>Webhook is idempotent (each <code>event.id</code> handled once)</li>
+<li><span class="box" aria-hidden="true"></span>Webhook is subscribed only to the event types the code handles; cancel and failed-payment events move users back to <code>free</code></li>
+<li><span class="box" aria-hidden="true"></span>Prices are chosen on the server from an allowlist; the browser sends only the plan name</li>
+<li><span class="box" aria-hidden="true"></span>The plan is read from what Stripe charged, never from client metadata</li>
+</ul>
+<p><strong>API and AI</strong></p>
+<ul class="checks">
+<li><span class="box" aria-hidden="true"></span>Every paid or costly endpoint requires a logged-in user</li>
+<li><span class="box" aria-hidden="true"></span>Rate limit per user on AI endpoints, input size cap, fixed model, max output tokens</li>
+<li><span class="box" aria-hidden="true"></span>Spend cap and budget alert set in the AI provider dashboard</li>
+<li><span class="box" aria-hidden="true"></span>Error messages to clients are generic; details go to logs only</li>
+</ul>
+<p><strong>Web and network</strong></p>
+<ul class="checks">
+<li><span class="box" aria-hidden="true"></span>CORS allowlist with only your real frontend origins</li>
+<li><span class="box" aria-hidden="true"></span>Security headers on API and frontend: HSTS, CSP, <code>frame-ancestors</code>, <code>nosniff</code></li>
+<li><span class="box" aria-hidden="true"></span>Every redirect URL (Stripe success / cancel, auth redirects) is built on the server or checked against an allowlist</li>
+<li><span class="box" aria-hidden="true"></span>Supabase Auth redirect URLs list only your real domains</li>
+<li><span class="box" aria-hidden="true"></span>Custom domain on HTTPS, <code>http</code> redirects to <code>https</code></li>
+</ul>
+<p><strong>Operations</strong></p>
+<ul class="checks">
+<li><span class="box" aria-hidden="true"></span>Error monitoring on frontend and server (for example Sentry), with alerts to a real person</li>
+<li><span class="box" aria-hidden="true"></span>Email domain has SPF, DKIM and DMARC set, and auth emails come from your domain</li>
+<li><span class="box" aria-hidden="true"></span>Test and live are fully separate: Stripe test keys only in staging, live keys only in production, separate Supabase projects</li>
+<li><span class="box" aria-hidden="true"></span>Rollback plan written down: how to redeploy the last good version, and how to undo the last migration</li>
+<li><span class="box" aria-hidden="true"></span>One full test of sign-up, payment, upgrade, cancel and AI generate on staging before launch</li>
+</ul>
+<hr>
+<h2 id="8-next-step">8. Next step</h2>
+<p><strong>Fix &amp; Launch Sprint (fixed quote).</strong> I fix F2, F4 and F5, add the tests from this report, and work through the Go-Live Checklist with you until every box is ticked. You get one fixed price agreed before I start, a pull request for each fix, and a short launch note that lists what was checked.</p>
+<p>To start: reply to this report, and I send the fixed quote and the start date.</p>
+<hr>
+<p class="footnote">This report is based on a static review of the code listed in section 2, on the date above. It is not a penetration test and does not guarantee that no other issues exist.</p>
+    <div class="cta-box">
+      <h2>Want this report for your app?</h2>
+      <p>Book the 48-hour audit: a fixed $750 (introductory price for the first 3 clients, then $1,500). You get the written report ranked by risk, a 10-minute screen recording, and the 2 worst blockers fixed inside the price.</p>
+      <div class="ctas">
+        <a class="btn btn-primary" href="./index.html#contact">Book the $750 48-hour audit</a>
+        <a class="btn btn-ghost" href="./index.html#pricing">See all pricing</a>
+      </div>
+    </div>
+  </main>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Launch Sprint by Dovydas Savickas</span>
+    <span><a href="./index.html">Home</a> · <a href="./index.html#pricing">Pricing</a> · <a href="./index.html#contact">Contact</a></span>
+  </div>
+</footer>
+</body>
+</html>

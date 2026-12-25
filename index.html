@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Sprint - take your AI-built app live, safely</title>
+<meta name="description" content="Security and production review for apps built with Lovable, Bolt, Cursor and Supabase. 48-hour audit from $750, fixed-price Stripe and go-live sprint, monthly care plan.">
+<link rel="canonical" href="https://launchsprint.dev/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://launchsprint.dev/">
+<meta property="og:site_name" content="Launch Sprint">
+<meta property="og:title" content="Launch Sprint - take your AI-built app live, safely">
+<meta property="og:description" content="48-hour security and production audit for Lovable, Bolt, Cursor and Supabase apps. Fixed price, fixed date, written report.">
+<meta name="theme-color" content="#0b1b33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1B33'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='%23fff'/%3E%3Cpath d='M12.5 16l2.5 2.5 4.5-5' stroke='%23C8440B' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./index.html" aria-label="Launch Sprint home">
+      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#ff9a4d"/></svg></span>
+      Launch Sprint <small>for AI-built apps</small>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#problems">What breaks</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">How it works</a>
+      <a href="./sample-audit.html">Sample report</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#contact">Book the audit</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Security + Stripe + go-live for AI-built apps</span>
+    <h1>Your AI-built app works. Now make it safe to launch.</h1>
+    <p class="lede">You built it with Lovable, Bolt or Cursor on Supabase. Before real users and real payments arrive, I check the database rules, keys, Stripe webhooks and paid endpoints, and give you a written report ranked by risk in 48 hours.</p>
+    <div class="ctas">
+      <a class="btn btn-primary" href="#contact">Book the 48-hour audit - $750</a>
+      <a class="btn btn-ghost" href="./sample-audit.html">Read the live demo audit</a>
+    </div>
+    <ul class="stack" aria-label="Stacks covered">
+      <li>Lovable</li><li>Bolt</li><li>Cursor</li><li>Supabase</li><li>Postgres RLS</li><li>Stripe</li><li>React / Vite</li><li>Next.js</li>
+    </ul>
+    <div class="facts">
+      <span><b>Fixed price,</b> agreed before I start</span>
+      <span><b>48 hours</b> from access to report</span>
+      <span><b>2 worst blockers</b> fixed inside the price</span>
+      <span><b>Read-only</b> access, your accounts stay yours</span>
+    </div>
+  </div>
+</section>
+
+<section id="problems">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">The problem</span>
+      <h2>What breaks when AI-built apps hit real users</h2>
+      <p>AI builders are great at screens and flows. They are weak at the parts nobody sees until something goes wrong: who can read which rows, which keys reach the browser, and who is allowed to say "this user paid".</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <span class="tag t-crit">Critical</span>
+        <h3>Open database rules</h3>
+        <p>Row Level Security is "on", but the policy says <code>USING (true)</code>. Anyone with the public anon key can read or change every customer's data.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-crit">Critical</span>
+        <h3>The admin key ships to the browser</h3>
+        <p>A <code>VITE_</code> prefix puts the Supabase service role key into your public JavaScript. It skips every security rule you have.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-crit">Critical</span>
+        <h3>Payments anyone can fake</h3>
+        <p>The Stripe webhook never checks the signature and trusts the plan the browser sent. One crafted request gives a free "Pro" account.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-high">High</span>
+        <h3>An AI endpoint that bills you</h3>
+        <p>The "generate" route has no login check and no rate limit. A script on the internet can run up your AI bill overnight.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-med">Medium</span>
+        <h3>Open CORS and redirects</h3>
+        <p><code>Access-Control-Allow-Origin: *</code>, no security headers, and checkout return URLs taken from the request: a ready-made phishing link.</p>
+      </article>
+      <article class="card">
+        <span class="tag t-med">Medium</span>
+        <h3>No safety net</h3>
+        <p>No backups you have tested, no error monitoring, no SPF/DKIM/DMARC, so receipts land in spam. Test and live keys mixed up.</p>
+      </article>
+    </div>
+    <p class="note">This is not theory. The Register reported a researcher's finding that an AI-built app on Lovable exposed 18K users (<a href="https://www.theregister.com/software/2026/02/27/ai-built-app-on-lovable-exposed-18k-users-researcher-claims/5038511">27 Feb 2026</a>).</p>
+  </div>
+</section>
+
+<section id="pricing" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Transparent pricing</span>
+      <h2>Start small. Fix what matters. Stay safe.</h2>
+      <p>Every price is fixed and agreed in writing before work starts. You can stop after the audit with a full report in hand.</p>
+    </div>
+    <div class="grid g3">
+      <article class="card price featured">
+        <span class="badge">Start here</span>
+        <span class="tier">Tier 1</span>
+        <h3>48-Hour Security &amp; Production Audit</h3>
+        <div class="amount">$750 <small>fixed</small></div>
+        <p class="terms">Introductory price for the first 3 clients, then $1,500.</p>
+        <ul class="ticks">
+          <li>Supabase RLS policy check on every table</li>
+          <li>Auth roles and secrets in client code</li>
+          <li>Stripe webhooks: signature, idempotency, failed payments, price allowlist</li>
+          <li>Paid and AI endpoints: auth, rate limits, spend caps</li>
+          <li>CORS, security headers, redirect URLs</li>
+          <li>Backups, error monitoring, email DNS (SPF/DKIM/DMARC), deploy</li>
+          <li>Written report ranked by risk, with exact fixes</li>
+          <li>10-minute screen recording walkthrough</li>
+          <li>The 2 worst blockers fixed inside the price</li>
+        </ul>
+        <a class="btn btn-primary" href="#contact">Book the audit</a>
+      </article>
+      <article class="card price">
+        <span class="tier">Tier 2</span>
+        <h3>Production Hardening &amp; Stripe Launch Sprint</h3>
+        <div class="amount">$3,500-$6,000</div>
+        <p class="terms">Fixed scope and price, set from the audit. About 10 working days.</p>
+        <ul class="ticks">
+          <li>Every Critical and High issue from the audit fixed</li>
+          <li>RLS, auth and secrets locked down, keys rotated</li>
+          <li>Stripe billing finished: Checkout, verified webhooks, plans set on the server</li>
+          <li>Transactional email with SPF, DKIM and DMARC</li>
+          <li>Domain, environment variables, test and live separation</li>
+          <li>Error monitoring and backups set up</li>
+          <li>Production go-live and a rollback plan</li>
+          <li>Handover document</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contact">Ask for a fixed quote</a>
+      </article>
+      <article class="card price">
+        <span class="tier">Tier 3</span>
+        <h3>Production Care Plan</h3>
+        <div class="amount">$1,500 <small>/ month</small></div>
+        <p class="terms">After launch. Cancel any time with 30 days' written notice.</p>
+        <ul class="ticks">
+          <li>On-call fixes for production issues (up to 10 hours a month)</li>
+          <li>Security updates for dependencies</li>
+          <li>Stripe and Supabase maintenance</li>
+          <li>Release checks before you ship new AI-built features</li>
+          <li>Monthly re-check of RLS, keys and webhooks</li>
+          <li>Stripe and email health watch</li>
+        </ul>
+        <a class="btn btn-secondary" href="#contact">Talk about care</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How the 48-hour audit works</span>
+      <h2>From access to a clear go or no-go in two days</h2>
+      <p>I never probe your live app without your written permission. The audit reads your code and configuration with read-only access.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="when">Hour 0</span>
+        <h3>Book and share access</h3>
+        <p>Read access to the GitHub repo (Lovable and Bolt can sync to GitHub), a read-only Supabase view or SQL output, and your Stripe webhook setup. No passwords by email.</p>
+      </li>
+      <li>
+        <span class="when">Hours 1-36</span>
+        <h3>Review</h3>
+        <p>RLS on every table, keys and env files, Stripe webhooks and pricing, paid endpoints, headers, redirects, backups, monitoring, email DNS and deploy.</p>
+      </li>
+      <li>
+        <span class="when">Hours 36-48</span>
+        <h3>Report and first fixes</h3>
+        <p>A written report ranked Critical / High / Medium with file and line, the attack, the fix code and a test. The 2 worst blockers fixed as a pull request.</p>
+      </li>
+      <li>
+        <span class="when">After</span>
+        <h3>Walkthrough and next step</h3>
+        <p>A 10-minute recording plus a call if you want one. If you want help with the rest, you get a fixed quote for the Launch Sprint.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="alt" id="sample">
+  <div class="wrap">
+    <div class="promo">
+      <div>
+        <span class="eyebrow">Proof, not promises</span>
+        <h2>Read the live demo audit</h2>
+        <p>I built a small AI-generated SaaS (React, Supabase, Stripe) with the mistakes I see most, then audited it the same way I audit yours. Every finding has the file and line, the attack step by step, the exact fix and a go-live checklist.</p>
+        <div class="ctas">
+          <a class="btn btn-primary" href="./sample-audit.html">Read the sample audit report</a>
+        </div>
+      </div>
+      <div class="mini-report" aria-label="Sample report summary">
+        <!-- SYNC: keep these rows in line with sample-audit.html findings table -->
+        <div class="row"><b>Open RLS policies</b><span class="tag t-crit">Critical</span></div>
+        <div class="row"><b>Unverified Stripe webhook</b><span class="tag t-crit">Critical</span></div>
+        <div class="row"><b>Service role key in browser</b><span class="tag t-crit">Critical</span></div>
+        <div class="row"><b>Open AI generation endpoint</b><span class="tag t-high">High</span></div>
+        <div class="row"><b>CORS *, headers, redirects</b><span class="tag t-med">Medium</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="sec-head" style="margin-bottom:0">
+      <span class="eyebrow">Who does the work</span>
+      <h2>Dovydas Savickas</h2>
+      <p>Full-stack developer (Ruby on Rails, Next.js) with 5+ years on a large e-commerce platform. I work AI-first with Claude Code, so I see daily where AI-written code goes wrong, and I review every line before it ships.</p>
+    </div>
+    <div>
+      <dl class="cvbox">
+        <dt>Now</dt>
+        <dd>Full-Stack Developer (B2B contract) at Kesko Senukai Digital since June 2021: the platform behind six online shops in Lithuania, Latvia and Estonia.</dd>
+        <dt>Payments in production</dt>
+        <dd>Maintain the Inbank and Klix consumer-leasing integrations. Fixed contracts stuck in "pending", reverse-VAT errors at checkout and the redirect back from the payment page.</dd>
+        <dt>Customer data safety</dt>
+        <dd>Fixed security holes where users could see other customers' orders: the same class of bug as an open RLS policy.</dd>
+        <dt>Reliability audits</dt>
+        <dd>Ran a pre-Black-Friday reliability audit of payments, background jobs and error monitoring, and turned the top risks into fix tickets. Found the root cause of out-of-memory crashes in a sitemap job.</dd>
+        <dt>Email and SMS</dt>
+        <dd>Built loyalty emails that are batched, throttled and never sent twice.</dd>
+        <dt>Tools</dt>
+        <dd>Rails 8, Next.js, React, TypeScript, MySQL, Redis, Sidekiq, Docker, GitHub Actions, Cypress, Honeybadger, Grafana, Kibana. Le Wagon full-stack bootcamp (2020).</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Technical FAQ</span>
+      <h2>Questions founders and CTOs ask</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>What access do you need for the audit?</summary>
+        <p>Read access to the GitHub repo, the Supabase migrations or the output of a short SQL query I send you (it lists tables, RLS status and policies), the names of your environment variables (not the values), and a screenshot of your Stripe webhook settings. If you prefer, a read-only Supabase team seat. No production passwords.</p>
+      </details>
+      <details>
+        <summary>Is this a penetration test?</summary>
+        <p>No. It is a code and configuration review of the places AI-built apps most often fail. I do not load-test or attack your live app. If a finding needs a live check, I ask for written permission first and test only against a staging copy or with your agreement.</p>
+      </details>
+      <details>
+        <summary>My app lives in Lovable or Bolt. Can you still work on it?</summary>
+        <p>Yes. Connect the project to GitHub (both tools support it) and I work from the repo. Fixes come back as a pull request, so your builder keeps working.</p>
+      </details>
+      <details>
+        <summary>Which "2 worst blockers" do you fix inside the $750?</summary>
+        <p>The two highest-risk findings that can be fixed safely in the audit window, usually the RLS policies and a leaked key or an unsigned webhook. They come as a reviewed pull request with a test you can run.</p>
+      </details>
+      <details>
+        <summary>We use Next.js on Vercel, not Vite. Does it matter?</summary>
+        <p>No. The checks are the same: which code runs on the server, which variables reach the browser (<code>NEXT_PUBLIC_</code> instead of <code>VITE_</code>), how webhooks read the raw body, and which routes need auth.</p>
+      </details>
+      <details>
+        <summary>What if the report finds a lot?</summary>
+        <p>You choose. Fix it yourself with the exact code in the report, hand it to your own developer, or book the Launch Sprint for a fixed price based on the findings.</p>
+      </details>
+      <details>
+        <summary>Who owns the code and the report?</summary>
+        <p>You do, once the invoice is paid. I keep only my own checklists. Everything I see stays confidential, and within 30 days after the work ends I delete my copies and notes and hand back all access.</p>
+      </details>
+      <details>
+        <summary>Where are you and when do you reply?</summary>
+        <p>I am in the Philippines (UTC+8). Messages get a reply within a few hours, and we agree call times that fit your time zone before work starts.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow">Ready to launch?</span>
+    <h2>Book your 48-hour audit</h2>
+    <p>Send me the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
+    <div class="ctas">
+      <!-- HOOKUP (email): swap to mailto:hello@launchsprint.dev once the domain email is set up -->
+      <a class="btn btn-primary" href="mailto:Dovydas.Savickas.dev@gmail.com?subject=48-hour%20audit%20request">Email me to book - $750</a>
+      <a class="btn btn-ghost" href="./sample-audit.html">See the sample report first</a>
+    </div>
+    <!-- HOOKUP (Upwork): add the Upwork profile / catalog link here once it is live -->
+    <p class="small">Intro price for the first 3 clients. Then $1,500.</p>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <span>Launch Sprint by Dovydas Savickas</span>
+    <span><a href="./sample-audit.html">Sample audit report</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></span>
+  </div>
+</footer>
+</body>
+</html>
