@@ -20,10 +20,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./index.html" aria-label="Launch Sprint home">
-      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#ff9a4d"/></svg></span>
-      Launch Sprint <small>for AI-built apps</small>
-    </a>
+    <a class="brand" href="./index.html" aria-label="Launch Sprint home"><b>Launch Sprint</b> <small>by Dovydas Savickas</small></a>
     <nav class="nav" aria-label="Main">
       <a href="#problems">What breaks</a>
       <a href="#pricing">Pricing</a>
@@ -31,87 +28,144 @@
       <a href="./sample-audit.html">Sample report</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="btn btn-primary btn-sm" href="#contact">Book the audit</a>
+    <a class="btn btn-primary btn-sm" data-book href="#contact">Book the audit</a>
   </div>
 </header>
 
 <main id="main">
 
 <section class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Security + Stripe + go-live for AI-built apps</span>
-    <h1>Your AI-built app works. Now make it safe to launch.</h1>
-    <p class="lede">You built it with Lovable, Bolt or Cursor on Supabase. Before real users and real payments arrive, I check the database rules, keys, Stripe webhooks and paid endpoints, and give you a written report ranked by risk in 48 hours.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" href="#contact">Book the 48-hour audit - $750</a>
-      <a class="btn btn-ghost" href="./sample-audit.html">Read the live demo audit</a>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Security &amp; production audit for AI-built apps</span>
+      <h1>Ship your <span class="nowrap">AI-built</span> app, <em>not its security holes.</em></h1>
+      <p class="lede">I review your database rules, keys, Stripe webhooks and paid endpoints, and send a written report ranked by risk, with the exact fixes, within 48 hours of getting access.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" data-book href="#contact">Book the 48-hour audit - $750</a>
+        <a class="link" href="./sample-audit.html">Read the sample report</a>
+      </div>
+      <dl class="facts">
+        <div><dt>$750</dt><dd>Fixed. Intro price for the first 3 clients, then $1,500.</dd></div>
+        <div><dt>48 hours</dt><dd>From access to the written report.</dd></div>
+        <div><dt>2 blockers</dt><dd>The worst two, fixed inside the price.</dd></div>
+        <div><dt>Read-only</dt><dd>Access only. Your accounts stay yours.</dd></div>
+      </dl>
+      <p class="stack"><b>Stacks:</b> Lovable / Bolt / Cursor / Supabase / Stripe / Vercel / Next.js</p>
     </div>
-    <ul class="stack" aria-label="Stacks covered">
-      <li>Lovable</li><li>Bolt</li><li>Cursor</li><li>Supabase</li><li>Postgres RLS</li><li>Stripe</li><li>React / Vite</li><li>Next.js</li>
-    </ul>
-    <div class="facts">
-      <span><b>Fixed price,</b> agreed before I start</span>
-      <span><b>48 hours</b> from access to report</span>
-      <span><b>2 worst blockers</b> fixed inside the price</span>
-      <span><b>Read-only</b> access, your accounts stay yours</span>
-    </div>
+
+    <aside class="finding" aria-label="A finding from the Live Demo Audit on a Sample App">
+      <div class="finding-bar"><span>Live Demo Audit on a Sample App</span><span>ProposalPad, fictional</span></div>
+      <div class="finding-body">
+        <div class="finding-meta"><span class="tag t-crit">Critical</span><span>F2</span></div>
+        <p class="finding-title">Stripe webhook has no signature check and trusts the browser's plan</p>
+        <p class="finding-where"><span>Where:</span> server/routes/stripeWebhook.js:7</p>
+        <p><code>const event = req.body</code> - the event is used as-is. There is no <code>stripe.webhooks.constructEvent</code> call, so anyone can tell the server "this user paid for Agency" with one request.</p>
+      </div>
+<pre class="diff" aria-label="Fix from the report"><code><span class="del">-  const event = req.body</span>
+<span class="add">+  let event</span>
+<span class="add">+  try {</span>
+<span class="add">+    event = stripe.webhooks.constructEvent(</span>
+<span class="add">+      req.body,</span>
+<span class="add">+      req.headers['stripe-signature'],</span>
+<span class="add">+      process.env.STRIPE_WEBHOOK_SECRET,</span>
+<span class="add">+    )</span>
+<span class="add">+  } catch (err) {</span>
+<span class="add">+    return res.status(400).send(`Webhook Error: ${err.message}`)</span>
+<span class="add">+  }</span></code></pre>
+      <div class="finding-fix"><b>Fix</b>Check the signature on the raw body, ignore repeats, and read the plan from the price Stripe actually charged.</div>
+      <a class="finding-foot" href="./sample-audit.html#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">Read the full finding: attack, fix and test</a>
+    </aside>
   </div>
 </section>
 
-<section id="problems">
+<section id="problems" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">The problem</span>
-      <h2>What breaks when AI-built apps hit real users</h2>
+      <span class="eyebrow"><b>01</b>What breaks</span>
+      <h2>What breaks when <span class="nowrap">AI-built</span> apps meet real users.</h2>
       <p>AI builders are great at screens and flows. They are weak at the parts nobody sees until something goes wrong: who can read which rows, which keys reach the browser, and who is allowed to say "this user paid".</p>
     </div>
-    <div class="grid g3">
-      <article class="card">
-        <span class="tag t-crit">Critical</span>
-        <h3>Open database rules</h3>
-        <p>Row Level Security is "on", but the policy says <code>USING (true)</code>. Anyone with the public anon key can read or change every customer's data.</p>
-      </article>
-      <article class="card">
-        <span class="tag t-crit">Critical</span>
-        <h3>The admin key ships to the browser</h3>
-        <p>A <code>VITE_</code> prefix puts the Supabase service role key into your public JavaScript. It skips every security rule you have.</p>
-      </article>
-      <article class="card">
-        <span class="tag t-crit">Critical</span>
-        <h3>Payments anyone can fake</h3>
-        <p>The Stripe webhook never checks the signature and trusts the plan the browser sent. One crafted request gives a free "Pro" account.</p>
-      </article>
-      <article class="card">
-        <span class="tag t-high">High</span>
-        <h3>An AI endpoint that bills you</h3>
-        <p>The "generate" route has no login check and no rate limit. A script on the internet can run up your AI bill overnight.</p>
-      </article>
-      <article class="card">
-        <span class="tag t-med">Medium</span>
-        <h3>Open CORS and redirects</h3>
-        <p><code>Access-Control-Allow-Origin: *</code>, no security headers, and checkout return URLs taken from the request: a ready-made phishing link.</p>
-      </article>
-      <article class="card">
-        <span class="tag t-med">Medium</span>
-        <h3>No safety net</h3>
-        <p>No backups you have tested, no error monitoring, no SPF/DKIM/DMARC, so receipts land in spam. Test and live keys mixed up.</p>
-      </article>
-    </div>
+    <ol class="fails">
+      <li>
+        <span class="fail-n">01</span>
+        <div><h3>Open database rules</h3><p>Row Level Security is on, but the policy says <code>using (true)</code>. Anyone with the public anon key can read or change every customer's data.</p></div>
+        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f1-database-policies-let-anyone-read-and-write-every-custome">Demo audit F1 <span>supabase/migrations/0001_init.sql:37-44</span></a></div>
+      </li>
+      <li>
+        <span class="fail-n">02</span>
+        <div><h3>The admin key ships to the browser</h3><p>A <code>VITE_</code> prefix puts the Supabase service role key into your public JavaScript. It skips every security rule you have.</p></div>
+        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f3-supabase-service-role-key-is-shipped-in-the-browser-criti">Demo audit F3 <span>src/lib/supabaseAdmin.ts:5-9</span></a></div>
+      </li>
+      <li>
+        <span class="fail-n">03</span>
+        <div><h3>Payments anyone can fake</h3><p>The Stripe webhook never checks the signature and trusts the plan the browser sent. One crafted request gives a free paid plan.</p></div>
+        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">Demo audit F2 <span>server/routes/stripeWebhook.js:7-12</span></a></div>
+      </li>
+      <li>
+        <span class="fail-n">04</span>
+        <div><h3>An AI endpoint that bills you</h3><p>The "generate" route has no login check and no rate limit. A script on the internet can run up your AI bill overnight.</p></div>
+        <div class="fail-meta"><span class="tag t-high">High</span><a href="./sample-audit.html#f4-ai-endpoint-is-open-to-the-whole-internet-high">Demo audit F4 <span>server/routes/generate.js:5-16</span></a></div>
+      </li>
+      <li>
+        <span class="fail-n">05</span>
+        <div><h3>Open CORS and redirects</h3><p><code>Access-Control-Allow-Origin: *</code>, no security headers, and checkout return URLs taken from the request: a ready-made phishing link.</p></div>
+        <div class="fail-meta"><span class="tag t-med">Medium</span><a href="./sample-audit.html#f5-open-cors-no-security-headers-open-redirect-through-strip">Demo audit F5 <span>server/index.js:9</span></a></div>
+      </li>
+      <li>
+        <span class="fail-n">06</span>
+        <div><h3>No safety net</h3><p>No backups you have tested, no error monitoring, no SPF/DKIM/DMARC, so receipts land in spam. Test and live keys mixed up.</p></div>
+        <div class="fail-meta"><span class="tag t-med">Medium</span><a href="./sample-audit.html#7-production-go-live-checklist">Demo audit <span>Go-Live Checklist, section 7</span></a></div>
+      </li>
+    </ol>
     <p class="note">This is not theory. The Register reported a researcher's finding that an AI-built app on Lovable exposed 18K users (<a href="https://www.theregister.com/software/2026/02/27/ai-built-app-on-lovable-exposed-18k-users-researcher-claims/5038511">27 Feb 2026</a>).</p>
   </div>
 </section>
 
-<section id="pricing" class="alt">
+<section id="deliverables" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Transparent pricing</span>
-      <h2>Start small. Fix what matters. Stay safe.</h2>
-      <p>Every price is fixed and agreed in writing before work starts. You can stop after the audit with a full report in hand.</p>
+      <span class="eyebrow"><b>02</b>What you get</span>
+      <h2>Four things you keep, whatever you decide next.</h2>
     </div>
-    <div class="grid g3">
-      <article class="card price featured">
-        <span class="badge">Start here</span>
-        <span class="tier">Tier 1</span>
+    <div class="deliver">
+      <div>
+        <span class="label">A</span>
+        <h3>Written report ranked by risk</h3>
+        <p>Critical, High and Medium. Each finding has the file and line, the attack step by step, the exact fix and a test.</p>
+      </div>
+      <div>
+        <span class="label">B</span>
+        <h3>The 2 worst blockers, fixed</h3>
+        <p>Inside the audit price, as a reviewed pull request with a test you can run.</p>
+      </div>
+      <div>
+        <span class="label">C</span>
+        <h3>Go-live checklist</h3>
+        <p>Database and keys, payments, API and AI, web and network, operations. Every box to tick before launch.</p>
+      </div>
+      <div>
+        <span class="label">D</span>
+        <h3>10-minute walkthrough</h3>
+        <p>A screen recording of the findings, plus a call if you want one.</p>
+      </div>
+    </div>
+    <div class="deliver-foot">
+      <a class="link" href="./sample-audit.html">Read the Live Demo Audit on a Sample App</a>
+      <span>ProposalPad is a fictional app built only for the demo. It has no real users.</span>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><b>03</b>Pricing</span>
+      <h2>Fixed prices, agreed in writing before work starts.</h2>
+      <p>Start with the audit. You can stop there with the full report in hand.</p>
+    </div>
+    <div class="tiers">
+      <article class="tier lead">
+        <div class="tier-top"><span class="label">Tier 1</span><span class="start">Start here</span></div>
         <h3>48-Hour Security &amp; Production Audit</h3>
         <div class="amount">$750 <small>fixed</small></div>
         <p class="terms">Introductory price for the first 3 clients, then $1,500.</p>
@@ -126,10 +180,10 @@
           <li>10-minute screen recording walkthrough</li>
           <li>The 2 worst blockers fixed inside the price</li>
         </ul>
-        <a class="btn btn-primary" href="#contact">Book the audit</a>
+        <a class="btn btn-primary" data-book href="#contact">Book the audit - $750</a>
       </article>
-      <article class="card price">
-        <span class="tier">Tier 2</span>
+      <article class="tier">
+        <div class="tier-top"><span class="label">Tier 2</span></div>
         <h3>Production Hardening &amp; Stripe Launch Sprint</h3>
         <div class="amount">$3,500-$6,000</div>
         <p class="terms">Fixed scope and price, set from the audit. About 10 working days.</p>
@@ -145,8 +199,8 @@
         </ul>
         <a class="btn btn-secondary" href="#contact">Ask for a fixed quote</a>
       </article>
-      <article class="card price">
-        <span class="tier">Tier 3</span>
+      <article class="tier">
+        <div class="tier-top"><span class="label">Tier 3</span></div>
         <h3>Production Care Plan</h3>
         <div class="amount">$1,500 <small>/ month</small></div>
         <p class="terms">After launch. Cancel any time with 30 days' written notice.</p>
@@ -164,11 +218,11 @@
   </div>
 </section>
 
-<section id="how">
+<section id="how" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">How the 48-hour audit works</span>
-      <h2>From access to a clear go or no-go in two days</h2>
+      <span class="eyebrow"><b>04</b>How the audit works</span>
+      <h2>From access to a clear go or no-go in two days.</h2>
       <p>I never probe your live app without your written permission. The audit reads your code and configuration with read-only access.</p>
     </div>
     <ol class="steps">
@@ -196,60 +250,30 @@
   </div>
 </section>
 
-<section class="alt" id="sample">
-  <div class="wrap">
-    <div class="promo">
-      <div>
-        <span class="eyebrow">Proof, not promises</span>
-        <h2>Read the live demo audit</h2>
-        <p>I built a small AI-generated SaaS (React, Supabase, Stripe) with the mistakes I see most, then audited it the same way I audit yours. Every finding has the file and line, the attack step by step, the exact fix and a go-live checklist.</p>
-        <div class="ctas">
-          <a class="btn btn-primary" href="./sample-audit.html">Read the sample audit report</a>
-        </div>
-      </div>
-      <div class="mini-report" aria-label="Sample report summary">
-        <!-- SYNC: keep these rows in line with sample-audit.html findings table -->
-        <div class="row"><b>Open RLS policies</b><span class="tag t-crit">Critical</span></div>
-        <div class="row"><b>Unverified Stripe webhook</b><span class="tag t-crit">Critical</span></div>
-        <div class="row"><b>Service role key in browser</b><span class="tag t-crit">Critical</span></div>
-        <div class="row"><b>Open AI generation endpoint</b><span class="tag t-high">High</span></div>
-        <div class="row"><b>CORS *, headers, redirects</b><span class="tag t-med">Medium</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
+<section id="about" class="sec">
   <div class="wrap about">
-    <div class="sec-head" style="margin-bottom:0">
-      <span class="eyebrow">Who does the work</span>
+    <div class="about-lead">
+      <span class="eyebrow"><b>05</b>Who does the work</span>
       <h2>Dovydas Savickas</h2>
       <p>Full-stack developer (Ruby on Rails, Next.js) with 5+ years on a large e-commerce platform. I work AI-first with Claude Code, so I see daily where AI-written code goes wrong, and I review every line before it ships.</p>
+      <p class="where">Philippines, UTC+8 / EU citizen (Lithuania) / Remote, B2B contractor</p>
     </div>
-    <div>
-      <dl class="cvbox">
-        <dt>Now</dt>
-        <dd>Full-Stack Developer (B2B contract) at Kesko Senukai Digital since June 2021: the platform behind six online shops in Lithuania, Latvia and Estonia.</dd>
-        <dt>Payments in production</dt>
-        <dd>Maintain the Inbank and Klix consumer-leasing integrations. Fixed contracts stuck in "pending", reverse-VAT errors at checkout and the redirect back from the payment page.</dd>
-        <dt>Customer data safety</dt>
-        <dd>Fixed security holes where users could see other customers' orders: the same class of bug as an open RLS policy.</dd>
-        <dt>Reliability audits</dt>
-        <dd>Ran a pre-Black-Friday reliability audit of payments, background jobs and error monitoring, and turned the top risks into fix tickets. Found the root cause of out-of-memory crashes in a sitemap job.</dd>
-        <dt>Email and SMS</dt>
-        <dd>Built loyalty emails that are batched, throttled and never sent twice.</dd>
-        <dt>Tools</dt>
-        <dd>Rails 8, Next.js, React, TypeScript, MySQL, Redis, Sidekiq, Docker, GitHub Actions, Cypress, Honeybadger, Grafana, Kibana. Le Wagon full-stack bootcamp (2020).</dd>
-      </dl>
-    </div>
+    <dl class="cv">
+      <div><dt>Now</dt><dd>Full-Stack Developer (B2B contract) at Kesko Senukai Digital since June 2021: the platform behind six online shops in Lithuania, Latvia and Estonia.</dd></div>
+      <div><dt>Payments</dt><dd>Maintain the Inbank and Klix consumer-leasing integrations. Fixed contracts stuck in "pending", reverse-VAT errors at checkout and the redirect back from the payment page.</dd></div>
+      <div><dt>Customer data</dt><dd>Fixed security holes where users could see other customers' orders: the same class of bug as an open RLS policy.</dd></div>
+      <div><dt>Reliability</dt><dd>Ran a pre-Black-Friday reliability audit of payments, background jobs and error monitoring, and turned the top risks into fix tickets. Found the root cause of out-of-memory crashes in a sitemap job.</dd></div>
+      <div><dt>Email and SMS</dt><dd>Built loyalty emails that are batched, throttled and never sent twice.</dd></div>
+      <div><dt>Tools</dt><dd>Rails 8, Next.js, React, TypeScript, MySQL, Redis, Sidekiq, Docker, GitHub Actions, Cypress, Honeybadger, Grafana, Kibana. Le Wagon full-stack bootcamp (2020).</dd></div>
+    </dl>
   </div>
 </section>
 
-<section id="faq" class="alt">
+<section id="faq" class="sec">
   <div class="wrap">
     <div class="sec-head">
-      <span class="eyebrow">Technical FAQ</span>
-      <h2>Questions founders and CTOs ask</h2>
+      <span class="eyebrow"><b>06</b>Technical FAQ</span>
+      <h2>Questions founders and CTOs ask.</h2>
     </div>
     <div class="faq">
       <details>
@@ -291,7 +315,7 @@
 <section id="contact" class="contact">
   <div class="wrap">
     <span class="eyebrow">Ready to launch?</span>
-    <h2>Book your 48-hour audit</h2>
+    <h2>Book your 48-hour audit.</h2>
     <p>Send me the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
     <div class="ctas">
       <!-- HOOKUP (email): swap to mailto:hello@launchsprint.dev once the domain email is set up -->
@@ -308,7 +332,7 @@
 <footer class="site">
   <div class="wrap">
     <span>Launch Sprint by Dovydas Savickas</span>
-    <span><a href="./sample-audit.html">Sample audit report</a> · <a href="#pricing">Pricing</a> · <a href="#faq">FAQ</a></span>
+    <span><a href="./sample-audit.html">Sample audit report</a> / <a href="#pricing">Pricing</a> / <a href="#faq">FAQ</a></span>
   </div>
 </footer>
 

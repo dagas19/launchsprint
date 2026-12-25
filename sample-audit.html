@@ -14,54 +14,52 @@
 <meta name="theme-color" content="#0b1b33">
 <link rel="stylesheet" href="./styles.css">
 <style>
-.report-hero{background:var(--navy-900);color:#c3d0e6;padding:56px 0 48px}
-.report-hero h1{color:#fff;font-size:clamp(30px,4.4vw,46px);margin:14px 0 12px;letter-spacing:-.015em}
-.report-hero .lede{max-width:760px;font-size:18px}
-.demo-label{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
-.back{display:inline-flex;gap:6px;color:#c3d0e6;text-decoration:none;font-size:15px;margin-bottom:22px}
-.back:hover{color:#fff}
-.layout{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:48px 24px 72px}
-.toc{position:sticky;top:88px;align-self:start;font-size:14px}
-.toc b{display:block;color:var(--ink);margin-bottom:8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.toc a{display:block;padding:4px 0;color:var(--muted);text-decoration:none;line-height:1.35}
-.toc a.sub{padding-left:12px}
-.toc a:hover{color:var(--ink)}
-.report{min-width:0;font-size:16.5px}
+.report-hero{padding:52px 0 48px;border-bottom:1px solid var(--line)}
+.back{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--ink)}
+.demo-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border:1px solid #efc6ad;padding:6px 10px;border-radius:4px}
+.report-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.8vw,56px);line-height:1.06;letter-spacing:-.025em;margin:20px 0 18px;max-width:15em}
+.report-hero .lede{max-width:40em;font-size:18px}
+.sev-count{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--ink);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.sev-count b{color:var(--ink);font-weight:600}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;padding-top:56px;padding-bottom:88px}
+.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px}
+.toc b{display:block;font-family:var(--mono);font-weight:500;color:var(--muted);margin-bottom:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
+.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid var(--line);color:var(--text);text-decoration:none;line-height:1.35}
+.toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
+.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+.report{min-width:0;max-width:800px;font-size:16.5px}
 .report :not(pre) > code{overflow-wrap:anywhere}
-.report h2{font-size:28px;margin:44px 0 14px;padding-top:8px}
-.report h2:first-child{margin-top:0}
-.report h3{font-size:21px;margin:36px 0 12px;padding:16px 18px;background:var(--soft);border:1px solid var(--line);border-radius:12px}
-.report h3 .tag{margin:0 0 0 8px;vertical-align:middle}
+.report h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.15;letter-spacing:-.015em;margin:8px 0 18px}
+.report h3{font-size:20px;font-weight:600;line-height:1.35;margin:40px 0 16px;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:6px}
+.report h3:has(.t-crit){border-left-color:var(--crit)}
+.report h3:has(.t-high){border-left-color:var(--high)}
+.report h3:has(.t-med){border-left-color:var(--med)}
+.report h3 .tag{margin-left:8px;vertical-align:3px}
 .report p,.report ul,.report ol{margin:0 0 14px}
 .report li{margin-bottom:6px}
-.report hr{border:0;border-top:1px solid var(--line);margin:36px 0}
-.report .tag{margin:0}
-.disclaimer{background:var(--accent-soft);border-left:4px solid var(--accent);padding:12px 16px;border-radius:8px;color:var(--ink)}
+.report hr{border:0;border-top:1px solid var(--line);margin:44px 0}
+.disclaimer{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;color:var(--ink);font-weight:500}
 .footnote{font-size:14px;color:var(--muted);font-style:italic}
-.tbl{overflow-x:auto;margin:0 0 18px;border:1px solid var(--line);border-radius:12px}
+.tbl{overflow-x:auto;margin:0 0 18px;background:var(--white);border:1px solid var(--line);border-radius:6px}
 .tbl table{border-collapse:collapse;width:100%;font-size:15px}
-.tbl th,.tbl td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
-.tbl thead th{border-top:0;background:var(--soft);color:var(--ink);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.tbl th,.tbl td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
+.tbl thead th{border-top:0;background:var(--paper-2);color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
 .tbl tbody tr:first-child td{border-top:0}
 .tbl thead + tbody tr:first-child td{border-top:1px solid var(--line)}
-.code{position:relative;margin:10px 0 16px}
-.code .lang{position:absolute;top:8px;right:12px;font-size:11px;color:#8a96a8;text-transform:uppercase;letter-spacing:.06em}
-.code pre{margin:0;background:#0b1b33;color:#e3eaf5;border-radius:12px;padding:16px 18px;overflow-x:auto;font-size:13.5px;line-height:1.55}
-.code pre code{background:none;padding:0;color:inherit;font-size:inherit}
-.code .add{color:#7ee2a8;display:inline-block;width:100%;background:rgba(18,183,106,.12)}
-.code .del{color:#ffa39e;display:inline-block;width:100%;background:rgba(240,68,56,.12)}
 .checks{list-style:none;padding-left:0}
 .checks li{display:flex;gap:10px;align-items:flex-start}
-.box{flex:none;width:16px;height:16px;border:2px solid var(--line-strong);border-radius:4px;margin-top:4px}
-.cta-box{margin-top:48px;background:var(--navy-900);color:#c3d0e6;border-radius:var(--r-panel);padding:36px}
-.cta-box h2{color:#fff;margin:0 0 10px;font-size:28px}
-.cta-box .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
-@media (max-width:680px){.report{font-size:16px}.report h3{font-size:18px}.cta-box{padding:24px}.cta-box .btn{width:100%}}
+.box{flex:none;width:16px;height:16px;border:1.5px solid var(--line-strong);background:var(--white);border-radius:3px;margin-top:4px}
+.cta-box{margin-top:56px;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:40px}
+.cta-box .eyebrow{color:var(--accent-light)}
+.report .cta-box h2{color:#fff;margin:12px 0 12px;font-size:34px}
+.cta-box .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+@media (max-width:1000px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media (max-width:720px){.report-hero{padding:36px 0 36px}.report{font-size:16px}.report h2{font-size:27px}.report h3{font-size:18px;padding:14px}.cta-box{padding:26px 22px}.report .cta-box h2{font-size:28px}.cta-box .btn{width:100%}}
 @media print{
   .top,.toc,.cta-box .ctas,.back,.skip{display:none!important}
-  body{font-size:11pt}
-  .report-hero{background:#fff;color:#1f2328;padding:0 0 12px;border-bottom:2px solid #0b1b33}
+  body{font-size:11pt;background:#fff}
+  .report-hero{padding:0 0 12px;border-bottom:2px solid #0b1b33}
   .report-hero h1{color:#0b1b33}
   .layout{display:block;padding:16px 0}
   .code pre{background:#f6f8fb;color:#1f2328;border:1px solid #cdd5e0;white-space:pre-wrap;word-break:break-word}
@@ -77,11 +75,9 @@
 <a class="skip" href="#report">Skip to report</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./index.html" aria-label="Launch Sprint home">
-      <span class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#ff9a4d"/></svg></span>
-      Launch Sprint <small>for AI-built apps</small>
-    </a>
+    <a class="brand" href="./index.html" aria-label="Launch Sprint home"><b>Launch Sprint</b> <small>by Dovydas Savickas</small></a>
     <nav class="nav" aria-label="Main">
+      <a href="./index.html#problems">What breaks</a>
       <a href="./index.html#pricing">Pricing</a>
       <a href="./index.html#how">How it works</a>
       <a href="./index.html#faq">FAQ</a>
@@ -96,6 +92,7 @@
     <span class="demo-label">Live Demo Audit on a Sample AI-Built App</span>
     <h1>Sample 48-Hour Launch Sprint Audit Report</h1>
     <p class="lede">ProposalPad is a small fictional SaaS (Vite + React, Supabase, Stripe, Node) built only for this demo, with the five mistakes that most often block a launch. This is the full report a client gets, with the same structure and depth.</p>
+    <p class="sev-count"><span><b>5</b> findings</span><span class="tag t-crit">3 Critical</span><span class="tag t-high">1 High</span><span class="tag t-med">1 Medium</span><span>Verdict: <b>not ready to go live</b></span></p>
   </div>
 </section>
 
@@ -655,7 +652,7 @@ done</code></pre></div></li>
 <p>These two are included in the audit price, done as a pull request with the tests from the "How to verify" parts:</p>
 <ol start="1">
 <li><strong>F3 - service role key out of the browser, and key rotation.</strong> This is the worst one: while that key is public, nothing else in the app is safe. I remove the admin client, clean the env vars, guide you through the rotation in your Supabase dashboard (it needs your login), and confirm the old key returns <code>401</code>.</li>
-<li>**F1 - Row Level Security on proposals, invoices and profiles, and the <code>plan</code> column lock.** With F3 fixed, this is what stands between the public anon key and every customer's data. I add migration <code>0002_fix_rls.sql</code> and run the SQL checks above.</li>
+<li><strong>F1 - Row Level Security on proposals, invoices and profiles, and the <code>plan</code> column lock.</strong> With F3 fixed, this is what stands between the public anon key and every customer's data. I add migration <code>0002_fix_rls.sql</code> and run the SQL checks above.</li>
 </ol>
 <p>Why these two and not F2: F1 and F3 together are a full data breach of every customer. F2 costs you revenue, which is serious, but it does not expose other people's data. F2, F4 and F5 are in the Fix &amp; Launch Sprint below.</p>
 <hr>
@@ -707,6 +704,7 @@ done</code></pre></div></li>
 <hr>
 <p class="footnote">This report is based on a static review of the code listed in section 2, on the date above. It is not a penetration test and does not guarantee that no other issues exist.</p>
     <div class="cta-box">
+      <span class="eyebrow">Your app next</span>
       <h2>Want this report for your app?</h2>
       <p>Book the 48-hour audit: a fixed $750 (introductory price for the first 3 clients, then $1,500). You get the written report ranked by risk, a 10-minute screen recording, and the 2 worst blockers fixed inside the price.</p>
       <div class="ctas">
@@ -720,7 +718,7 @@ done</code></pre></div></li>
 <footer class="site">
   <div class="wrap">
     <span>Launch Sprint by Dovydas Savickas</span>
-    <span><a href="./index.html">Home</a> · <a href="./index.html#pricing">Pricing</a> · <a href="./index.html#contact">Contact</a></span>
+    <span><a href="./index.html">Home</a> / <a href="./index.html#pricing">Pricing</a> / <a href="./index.html#contact">Contact</a></span>
   </div>
 </footer>
 
