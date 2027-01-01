@@ -43,6 +43,8 @@ s{--ink:var(--black);text-decoration:none;color:transparent;padding:.12em 0;back
 .was{font-family:Georgia,"Times New Roman",serif;font-size:clamp(25px,2.9vw,44px);line-height:1.3}
 .was s{--ink:#3b3b3b}
 .hero s{background-image:var(--strike2),linear-gradient(var(--ink),var(--ink));background-size:100% .8em,100% 100%}
+/* older browsers that cannot do that get a plain blue line through plain text */
+@supports not ((background-clip:border-box,text) or (-webkit-background-clip:border-box,text)){s,.hero s{color:var(--ink);background:none;text-decoration:line-through;text-decoration-color:var(--blue);text-decoration-thickness:.14em}}
 .small-was{font-size:clamp(20px,1.9vw,27px)}
 .small-was,.crossed li{text-wrap:balance}
 .under{background:var(--under) 50% 100%/104% .17em no-repeat;padding-bottom:.1em}
@@ -162,7 +164,11 @@ h1 span{display:inline-block}
 .fields{display:none;gap:20px;grid-template-columns:minmax(0,1fr)}
 .js .fields{display:grid}
 .fields>label,.fields legend{display:block;font-weight:700;font-size:20px;padding:0}
-.fields input,.fields textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;min-height:54px;border:0;border-radius:0;background:#fff;color:var(--black);font-weight:400;font-size:19px;resize:vertical}
+.fields input,.fields textarea{display:block;width:100%;margin-top:8px;padding:13px 14px;min-height:54px;border:0;border-radius:0;background:#fff;color:var(--black);font-weight:400;font-size:19px}
+.fields textarea{resize:vertical}
+/* iPhone draws its own date field: keep it as wide and as left-aligned as the others */
+.fields input[type=datetime-local]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%}
+.fields ::-webkit-date-and-time-value{text-align:left}
 .fields ::placeholder{color:#6a6e79;opacity:1}
 .fields fieldset{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:0 16px;min-width:0}
 .fields fieldset legend{grid-column:1/-1}
@@ -199,7 +205,7 @@ footer p:last-child{max-width:46em}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.go{transition:none}}
 @media (forced-colors:active){s{text-decoration:line-through}.m,.go::before{forced-color-adjust:none}.go{outline:2px solid}}
-@media print{s{color:#3b3b3b;background:none;text-decoration:line-through}}
+@media print{s,.hero s{color:#3b3b3b;background:none;text-decoration:line-through}}
 
 /* ---------- phone ---------- */
 @media (max-width:860px){
