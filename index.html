@@ -1,483 +1,200 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Launch Sprint - take your AI-built app live, safely</title>
-<meta name="description" content="Security and production review for apps built with Lovable, Bolt, Cursor and Supabase. 48-hour audit from $750, fixed-price Stripe and go-live sprint, monthly care plan.">
+<title>I fix apps that AI almost finished - Dovydas Savickas, Launch Sprint</title>
+<meta name="description" content="Built an app with Lovable, Bolt, Cursor or Claude and something still breaks? I check all of it and fix two problems in 48 hours. You pay $750 when it's done.">
 <link rel="canonical" href="https://launchsprint.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://launchsprint.dev/">
 <meta property="og:site_name" content="Launch Sprint">
-<meta property="og:title" content="Launch Sprint - take your AI-built app live, safely">
-<meta property="og:description" content="48-hour security and production audit for Lovable, Bolt, Cursor and Supabase apps. Fixed price, fixed date, written report.">
-<meta name="theme-color" content="#0b1b33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B1B33'/%3E%3Cpath d='M16 6l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V9z' fill='%23fff'/%3E%3Cpath d='M12.5 16l2.5 2.5 4.5-5' stroke='%23C8440B' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./styles.css">
+<meta property="og:title" content="I fix apps that AI almost finished">
+<meta property="og:description" content="I check your app and fix two problems in 48 hours. You pay $750 when it's done. Starts with a free 20-minute Google Meet.">
+<meta property="og:image" content="https://launchsprint.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A headline written by AI, crossed out with a blue marker. Under it, in marker letters: I fix apps that AI almost finished.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="preload" href="./assets/marker-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./styles.css?v=2">
+<script>document.documentElement.className = "js"</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./index.html" aria-label="Launch Sprint home"><b>Launch Sprint</b> <small>by Dovydas Savickas</small></a>
-    <nav class="nav" aria-label="Main">
-      <a href="#problems">What breaks</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#how">How it works</a>
-      <a href="./sample-audit.html">Sample report</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" data-book href="#contact">Book the audit</a>
-  </div>
+<header class="top wrap">
+  <a class="name" href="./index.html"><b>Dovydas Savickas</b> <span>Launch Sprint</span></a>
+  <nav aria-label="Main">
+    <a href="./sample-audit.html">Sample report</a>
+    <a href="#me">Who I am</a>
+    <a href="#call">Show me your app</a>
+  </nav>
 </header>
 
 <main id="main">
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow">Security &amp; production audit for AI-built apps</span>
-      <h1>Get your <span class="nowrap">AI-built</span> app <em>ready for real users and payments.</em></h1>
-      <p class="lede">I check your app, <b>fix the 2 worst blockers</b>, and send a written report of what else to fix, ranked by risk with the exact fixes. Within 48 hours of getting access, for a fixed $750.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" data-book href="#contact">Book the 48-hour audit - $750</a>
-        <a class="btn btn-secondary" data-ask href="mailto:dovydas@launchsprint.dev?subject=Question%20about%20my%20app&body=Hi%20Dovydas%2C%0A%0AThis%20is%20what%20is%20holding%20up%20my%20launch%3A%0A%0A%0AApp%20link%20%28optional%29%3A%0A%0AThanks%2C">Ask a question first</a>
-        <a class="link" href="./sample-audit.html">Read the sample report</a>
-      </div>
-      <dl class="facts">
-        <div><dt>$750</dt><dd>Fixed. Intro price for the first 3 clients, then $1,500.</dd></div>
-        <div><dt>48 hours</dt><dd>From access to the written report.</dd></div>
-        <div><dt>2 blockers</dt><dd>The worst two, fixed inside the price.</dd></div>
-        <div><dt>Read-only</dt><dd>Access only. Your accounts stay yours.</dd></div>
-      </dl>
-      <p class="stack"><b>Stacks:</b> Lovable / Bolt / Cursor / Supabase / Stripe / Vercel / Next.js</p>
-    </div>
+<section class="hero wrap">
+  <p class="was"><span class="vh">Crossed out: </span><s>Get your AI-built app <i>ready for real users and payments.</i></s>
+    <span class="aside pen"><i class="m arrow" aria-hidden="true"></i>AI wrote this</span></p>
+  <h1 class="pen"><span>I</span> <span>fix</span> <span>apps</span> <span>that</span> <span>AI</span> <br class="wide"><span class="under">almost</span> <span>finished.</span></h1>
 
-    <aside class="finding" aria-label="A finding from the Live Demo Audit on a Sample App">
-      <div class="finding-bar"><span>Live Demo Audit on a Sample App</span><span>ProposalPad, fictional</span></div>
-      <div class="finding-body">
-        <div class="finding-meta"><span class="tag t-crit">Critical</span><span>F2</span></div>
-        <p class="finding-title">Stripe webhook has no signature check and trusts the browser's plan</p>
-        <p class="finding-where"><span>Where:</span> server/routes/stripeWebhook.js:7</p>
-        <p><code>const event = req.body</code> - the event is used as-is. There is no <code>stripe.webhooks.constructEvent</code> call, so anyone can tell the server "this user paid for Agency" with one request.</p>
-      </div>
-<pre class="diff" aria-label="Fix from the report"><code><span class="del">-  const event = req.body</span>
-<span class="add">+  let event</span>
-<span class="add">+  try {</span>
-<span class="add">+    event = stripe.webhooks.constructEvent(</span>
-<span class="add">+      req.body,</span>
-<span class="add">+      req.headers['stripe-signature'],</span>
-<span class="add">+      process.env.STRIPE_WEBHOOK_SECRET,</span>
-<span class="add">+    )</span>
-<span class="add">+  } catch (err) {</span>
-<span class="add">+    return res.status(400).send(`Webhook Error: ${err.message}`)</span>
-<span class="add">+  }</span></code></pre>
-      <div class="finding-fix"><b>Fix</b>Check the signature on the raw body, ignore repeats, and read the plan from the price Stripe actually charged.</div>
-      <a class="finding-foot" href="./sample-audit.html#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">Read the full finding: attack, fix and test</a>
-    </aside>
-  </div>
-</section>
-
-<section id="problems" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>01</b>What breaks</span>
-      <h2>What breaks when <span class="nowrap">AI-built</span> apps meet real users.</h2>
-      <p>AI builders are great at screens and flows. They are weak at the parts nobody sees until something goes wrong: who can read which rows, which keys reach the browser, and who is allowed to say "this user paid".</p>
-    </div>
-    <ol class="fails">
-      <li>
-        <span class="fail-n">01</span>
-        <div><h3>Open database rules</h3><p>Row Level Security is on, but the policy says <code>using (true)</code>. Anyone with the public anon key can read or change every customer's data.</p></div>
-        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f1-database-policies-let-anyone-read-and-write-every-custome">Demo audit F1 <span>supabase/migrations/0001_init.sql:37-44</span></a></div>
-      </li>
-      <li>
-        <span class="fail-n">02</span>
-        <div><h3>The admin key ships to the browser</h3><p>A <code>VITE_</code> prefix puts the Supabase service role key into your public JavaScript. It skips every security rule you have.</p></div>
-        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f3-supabase-service-role-key-is-shipped-in-the-browser-criti">Demo audit F3 <span>src/lib/supabaseAdmin.ts:5-9</span></a></div>
-      </li>
-      <li>
-        <span class="fail-n">03</span>
-        <div><h3>Payments anyone can fake</h3><p>The Stripe webhook never checks the signature and trusts the plan the browser sent. One crafted request gives a free paid plan.</p></div>
-        <div class="fail-meta"><span class="tag t-crit">Critical</span><a href="./sample-audit.html#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">Demo audit F2 <span>server/routes/stripeWebhook.js:7-12</span></a></div>
-      </li>
-      <li>
-        <span class="fail-n">04</span>
-        <div><h3>An AI endpoint that bills you</h3><p>The "generate" route has no login check and no rate limit. A script on the internet can run up your AI bill overnight.</p></div>
-        <div class="fail-meta"><span class="tag t-high">High</span><a href="./sample-audit.html#f4-ai-endpoint-is-open-to-the-whole-internet-high">Demo audit F4 <span>server/routes/generate.js:5-16</span></a></div>
-      </li>
-      <li>
-        <span class="fail-n">05</span>
-        <div><h3>Open CORS and redirects</h3><p><code>Access-Control-Allow-Origin: *</code>, no security headers, and checkout return URLs taken from the request: a ready-made phishing link.</p></div>
-        <div class="fail-meta"><span class="tag t-med">Medium</span><a href="./sample-audit.html#f5-open-cors-no-security-headers-open-redirect-through-strip">Demo audit F5 <span>server/index.js:9</span></a></div>
-      </li>
-      <li>
-        <span class="fail-n">06</span>
-        <div><h3>No safety net</h3><p>No backups you have tested, no error monitoring, no SPF/DKIM/DMARC, so receipts land in spam. Test and live keys mixed up.</p></div>
-        <div class="fail-meta"><span class="tag t-med">Medium</span><a href="./sample-audit.html#7-production-go-live-checklist">Demo audit <span>Go-Live Checklist, section 7</span></a></div>
-      </li>
-    </ol>
-    <p class="note">This is not theory. The Register reported a researcher's finding that an AI-built app on Lovable exposed 18K users (<a href="https://www.theregister.com/software/2026/02/27/ai-built-app-on-lovable-exposed-18k-users-researcher-claims/5038511">27 Feb 2026</a>).</p>
-  </div>
-</section>
-
-<section id="deliverables" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>02</b>What you get</span>
-      <h2>Four things you keep, whatever you decide next.</h2>
-    </div>
-    <div class="deliver">
-      <div>
-        <span class="label">A</span>
-        <h3>Written report ranked by risk</h3>
-        <p>Critical, High and Medium. Each finding has the file and line, the attack step by step, the exact fix and a test.</p>
-      </div>
-      <div>
-        <span class="label">B</span>
-        <h3>The 2 worst blockers, fixed</h3>
-        <p>Inside the audit price, as a reviewed pull request with a test you can run.</p>
-      </div>
-      <div>
-        <span class="label">C</span>
-        <h3>Go-live checklist</h3>
-        <p>Database and keys, payments, API and AI, web and network, operations. Every box to tick before launch.</p>
-      </div>
-      <div>
-        <span class="label">D</span>
-        <h3>10-minute walkthrough</h3>
-        <p>A screen recording of the findings, plus a call if you want one.</p>
-      </div>
-    </div>
-    <div class="deliver-foot">
-      <a class="link" href="./sample-audit.html">Read the Live Demo Audit on a Sample App</a>
-      <span>ProposalPad is a fictional app built only for the demo. It has no real users.</span>
-    </div>
-  </div>
-</section>
-
-<section id="pricing" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>03</b>Pricing</span>
-      <h2>Fixed prices, agreed in writing before work starts.</h2>
-      <p>Start with the audit. You can stop there with the full report in hand.</p>
-    </div>
-    <div class="tiers">
-      <article class="tier lead">
-        <div class="tier-top"><span class="label">Tier 1</span><span class="start">Start here</span></div>
-        <h3>48-Hour Security &amp; Production Audit</h3>
-        <div class="amount">$750 <small>fixed</small></div>
-        <p class="terms">Introductory price for the first 3 clients, then $1,500.</p>
-        <ul class="ticks">
-          <li>Supabase RLS policy check on every table</li>
-          <li>Auth roles and secrets in client code</li>
-          <li>Stripe webhooks: signature, idempotency, failed payments, price allowlist</li>
-          <li>Paid and AI endpoints: auth, rate limits, spend caps</li>
-          <li>CORS, security headers, redirect URLs</li>
-          <li>Backups, error monitoring, email DNS (SPF/DKIM/DMARC), deploy</li>
-          <li>Written report ranked by risk, with exact fixes</li>
-          <li>10-minute screen recording walkthrough</li>
-          <li>The 2 worst blockers fixed inside the price</li>
-        </ul>
-        <a class="btn btn-primary" data-book href="#contact">Book the audit - $750</a>
-      </article>
-      <article class="tier">
-        <div class="tier-top"><span class="label">Tier 2</span></div>
-        <h3>Production Hardening &amp; Stripe Launch Sprint</h3>
-        <div class="amount">$3,500-$6,000</div>
-        <p class="terms">Fixed scope and price, set from the audit. About 10 working days.</p>
-        <ul class="ticks">
-          <li>Every Critical and High issue from the audit fixed</li>
-          <li>RLS, auth and secrets locked down, keys rotated</li>
-          <li>Stripe billing finished: Checkout, verified webhooks, plans set on the server</li>
-          <li>Transactional email with SPF, DKIM and DMARC</li>
-          <li>Domain, environment variables, test and live separation</li>
-          <li>Error monitoring and backups set up</li>
-          <li>Production go-live and a rollback plan</li>
-          <li>Handover document</li>
-        </ul>
-        <a class="btn btn-secondary" href="#contact">Ask for a fixed quote</a>
-      </article>
-      <article class="tier">
-        <div class="tier-top"><span class="label">Tier 3</span></div>
-        <h3>Production Care Plan</h3>
-        <div class="amount">$1,500 <small>/ month</small></div>
-        <p class="terms">After launch. Cancel any time with 30 days' written notice.</p>
-        <ul class="ticks">
-          <li>On-call fixes for production issues (up to 10 hours a month)</li>
-          <li>Security updates for dependencies</li>
-          <li>Stripe and Supabase maintenance</li>
-          <li>Release checks before you ship new AI-built features</li>
-          <li>Monthly re-check of RLS, keys and webhooks</li>
-          <li>Stripe and email health watch</li>
-        </ul>
-        <a class="btn btn-secondary" href="#contact">Talk about care</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="how" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>04</b>How the audit works</span>
-      <h2>From access to a clear go or no-go in two days.</h2>
-      <p>I never probe your live app without your written permission. The audit reads your code and configuration with read-only access.</p>
-    </div>
-    <ol class="steps">
-      <li>
-        <span class="when">Hour 0</span>
-        <h3>Book and share access</h3>
-        <p>Read access to the GitHub repo (Lovable and Bolt can sync to GitHub), a read-only Supabase view or SQL output, and your Stripe webhook setup. No passwords by email.</p>
-      </li>
-      <li>
-        <span class="when">Hours 1-36</span>
-        <h3>Review</h3>
-        <p>RLS on every table, keys and env files, Stripe webhooks and pricing, paid endpoints, headers, redirects, backups, monitoring, email DNS and deploy.</p>
-      </li>
-      <li>
-        <span class="when">Hours 36-48</span>
-        <h3>Report and first fixes</h3>
-        <p>A written report ranked Critical / High / Medium with file and line, the attack, the fix code and a test. The 2 worst blockers fixed as a pull request.</p>
-      </li>
-      <li>
-        <span class="when">After</span>
-        <h3>Walkthrough and next step</h3>
-        <p>A 10-minute recording plus a call if you want one. If you want help with the rest, you get a fixed quote for the Launch Sprint.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<section id="about" class="sec">
-  <div class="wrap about">
-    <div class="about-lead">
-      <span class="eyebrow"><b>05</b>Who does the work</span>
-      <picture class="founder">
-        <source type="image/webp" srcset="assets/founder-400.webp 400w, assets/founder-800.webp 800w" sizes="(max-width:720px) 200px, 280px">
-        <img src="assets/founder-400.jpg" srcset="assets/founder-400.jpg 400w, assets/founder-800.jpg 800w" sizes="(max-width:720px) 200px, 280px" width="400" height="400" loading="lazy" decoding="async" alt="Dovydas Savickas, founder of Launch Sprint">
+  <div class="cover">
+    <figure class="face">
+      <picture>
+        <source type="image/webp" srcset="./assets/founder-800.webp 800w, ./assets/founder-1200.webp 1200w" sizes="(max-width: 800px) 100vw, 54vw">
+        <img src="./assets/founder-800.jpg" width="1200" height="1200" alt="Dovydas Savickas, arms crossed, black glasses, dark polo shirt" fetchpriority="high">
       </picture>
-      <h2>Dovydas Savickas</h2>
-      <p>Full-stack developer (Ruby on Rails, Next.js) with 5+ years on a large e-commerce platform. I work AI-first with Claude Code, so I see daily where AI-written code goes wrong, and I review every line before it ships.</p>
-      <p class="where">Philippines, UTC+8 / EU citizen (Lithuania) / Remote, B2B contractor</p>
-    </div>
-    <dl class="cv">
-      <div><dt>Now</dt><dd>Full-Stack Developer (B2B contract) on a large European e-commerce platform since June 2021.</dd></div>
-      <div><dt>Payments</dt><dd>Maintain consumer-leasing integrations at checkout, from the contract status to the redirect back from the payment page.</dd></div>
-      <div><dt>Customer data</dt><dd>Work on access rules, so customers see only their own orders: the same job an RLS policy does.</dd></div>
-      <div><dt>Reliability</dt><dd>Ran a reliability audit of payments, background jobs and error monitoring before peak season, and turned the top risks into fix tickets.</dd></div>
-      <div><dt>Email and SMS</dt><dd>Built loyalty emails that are batched, throttled and never sent twice.</dd></div>
-      <div><dt>Tools</dt><dd>Rails 8, Next.js, React, TypeScript, MySQL, Redis, Sidekiq, Docker, GitHub Actions, Cypress, Honeybadger, Grafana, Kibana. Le Wagon full-stack bootcamp (2020).</dd></div>
-    </dl>
-  </div>
-</section>
-
-<section id="faq" class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow"><b>06</b>Technical FAQ</span>
-      <h2>Questions founders and CTOs ask.</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>What access do you need for the audit?</summary>
-        <p>Read access to the GitHub repo, the Supabase migrations or the output of a short SQL query I send you (it lists tables, RLS status and policies), the names of your environment variables (not the values), and a screenshot of your Stripe webhook settings. If you prefer, a read-only Supabase team seat. No production passwords.</p>
-      </details>
-      <details>
-        <summary>Is this a penetration test?</summary>
-        <p>No. It is a code and configuration review of the places AI-built apps most often fail. I do not load-test or attack your live app. If a finding needs a live check, I ask for written permission first and test only against a staging copy or with your agreement.</p>
-      </details>
-      <details>
-        <summary>My app lives in Lovable or Bolt. Can you still work on it?</summary>
-        <p>Yes. Connect the project to GitHub (both tools support it) and I work from the repo. Fixes come back as a pull request, so your builder keeps working.</p>
-      </details>
-      <details>
-        <summary>Which "2 worst blockers" do you fix inside the $750?</summary>
-        <p>The two highest-risk findings that can be fixed safely in the audit window, usually the RLS policies and a leaked key or an unsigned webhook. They come as a reviewed pull request with a test you can run.</p>
-      </details>
-      <details>
-        <summary>We use Next.js on Vercel, not Vite. Does it matter?</summary>
-        <p>No. The checks are the same: which code runs on the server, which variables reach the browser (<code>NEXT_PUBLIC_</code> instead of <code>VITE_</code>), how webhooks read the raw body, and which routes need auth.</p>
-      </details>
-      <details>
-        <summary>What if the report finds a lot?</summary>
-        <p>You choose. Fix it yourself with the exact code in the report, hand it to your own developer, or book the Launch Sprint for a fixed price based on the findings.</p>
-      </details>
-      <details>
-        <summary>Who owns the code and the report?</summary>
-        <p>You do, once the invoice is paid. I keep only my own checklists. Everything I see stays confidential, and within 30 days after the work ends I delete my copies and notes and hand back all access.</p>
-      </details>
-      <details>
-        <summary>Where are you and when do you reply?</summary>
-        <p>I am in the Philippines (UTC+8). Messages get a reply within a few hours, and we agree call times that fit your time zone before work starts.</p>
-      </details>
+      <figcaption class="pen">
+        <span class="n1">That's me<i class="m arrow" aria-hidden="true"></i></span>
+        <span class="n2">From Lithuania,<br>living in the<br>Philippines</span>
+      </figcaption>
+    </figure>
+    <div class="pitch">
+      <p>I'm Dovydas, a developer. You built an app with Lovable, Bolt, Cursor or Claude. It works for you, but you don't trust it with customers yet.</p>
+      <p><b>I check the whole app and fix two problems in 48 hours. You pay $750 when it's done.</b></p>
+      <a class="go" href="#call">Show me your app</a>
+      <p class="small">Free, 20 minutes, on Google Meet. Broken is fine.</p>
     </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
+<section class="break" id="break" aria-labelledby="break-title">
   <div class="wrap">
-    <span class="eyebrow">Ready to launch?</span>
-    <h2>Book your 48-hour audit, or just ask.</h2>
-    <p>To book, send me the app link and your launch date. You get a fixed price and a start time within a few hours. Not ready to book? Tell me what is holding up your launch and I reply by email.</p>
-    <div class="ctas">
-      <a class="btn btn-primary" data-book href="https://mail.google.com/mail/?view=cm&fs=1&to=dovydas@launchsprint.dev&su=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Email me to book - $750</a>
-      <a class="btn btn-ghost" data-ask href="mailto:dovydas@launchsprint.dev?subject=Question%20about%20my%20app&body=Hi%20Dovydas%2C%0A%0AThis%20is%20what%20is%20holding%20up%20my%20launch%3A%0A%0A%0AApp%20link%20%28optional%29%3A%0A%0AThanks%2C">Ask a question first</a>
-      <a class="btn btn-ghost" href="./sample-audit.html">See the sample report</a>
+    <h2 class="pen" id="break-title">This app looks finished too. Break it.</h2>
+    <p class="lead">It's a made-up app with three holes left in on purpose. Nothing you do here leaves your browser.</p>
+
+    <div class="play">
+      <div class="app" id="app">
+        <div class="bar">
+          <label class="addr"><span class="vh">Invoice number in the address</span><span id="path">proposalpad.example/invoices/</span><input id="nr" type="text" inputmode="numeric" maxlength="5" value="1041" autocomplete="off"></label>
+          <button type="button" id="next">+1</button>
+        </div>
+        <div class="menu">
+          <b>ProposalPad</b>
+          <div class="tabs">
+            <button type="button" data-tab="invoices" aria-pressed="true">Invoices</button>
+            <button type="button" data-tab="plans" aria-pressed="false">Plan</button>
+            <button type="button" data-tab="writer" aria-pressed="false">AI writer</button>
+          </div>
+          <button type="button" id="session">Log out</button>
+        </div>
+        <div class="screen" id="screen">
+          <h3>Invoice 1041 <em>Paid</em></h3>
+          <dl><dt>From</dt><dd>You</dd><dt>To</dt><dd>Corner Bakery</dd><dt>For</dt><dd>Website update</dd><dt>Total</dt><dd>$640</dd></dl>
+        </div>
+      </div>
+
+      <div class="remarks">
+        <i class="m arrow" aria-hidden="true"></i>
+        <p class="pen remark" id="remark" aria-live="polite">Change the number in the address.</p>
+        <p class="found"><span class="pen">Holes found</span> <span class="tally" id="tally" role="img" aria-label="0 of 3"><i class="m"></i><i class="m"></i><i class="m"></i></span></p>
+        <p class="tools"><button type="button" id="another" hidden>Next hole</button>
+          <label class="switch" id="switch" hidden><input type="checkbox" id="fixed"> <span>Try it with the fixes on</span></label></p>
+        <noscript><p>The app needs JavaScript. In short: change 1041 to 1042 and you read a stranger's invoice.</p></noscript>
+      </div>
     </div>
-    <!-- HOOKUP (Upwork): add the Upwork profile / catalog link here once it is live -->
-    <p class="small">Intro price for the first 3 clients. Then $1,500.</p>
+
+    <p class="after">In the <a href="./sample-audit.html">sample report</a> a made-up app like this one is taken apart properly: five problems, the exact fix for each, and what it takes to go live.</p>
+  </div>
+</section>
+
+<section class="price wrap" id="price" aria-labelledby="price-title">
+  <div class="price-text">
+    <p class="was small-was"><span class="vh">Crossed out: </span><s>Fixed prices, agreed in writing before work starts.</s></p>
+    <h2 class="pen" id="price-title">You pay when&nbsp;it's done.</h2>
+    <p>$750 is for my first three clients. After that it's $1,100.</p>
+    <p>Want me to fix the rest of the list too? That's one more fixed price, $1,500-$6,000. Half at the start, half when it's live. Or give the list to somebody else. It's yours.</p>
+    <p class="pen late">You get this after the work, 48 hours from the start we agree on. If I'm late, you owe nothing.<i class="m arrow" aria-hidden="true"></i></p>
+  </div>
+
+  <div class="bill">
+    <p class="bill-top"><b>Invoice</b> <span>Dovydas Savickas<br>dovydas@launchsprint.dev</span></p>
+    <ul>
+      <li><b>The whole app, checked.</b> Sign up, log in, pay, get what you paid for. Who can see whose data. Who can run up your AI bill.</li>
+      <li><b>The problem that annoys you, fixed.</b> You pick it.</li>
+      <li><b>The problem that worries me, fixed.</b> The most dangerous one I find.</li>
+      <li><b>Everything else on a list, worst first.</b> Written so you, your AI tool or any developer can fix it.</li>
+      <li><b>A straight answer on a second call:</b> ready for customers, or not yet.</li>
+    </ul>
+    <p class="sum"><span>Total</span> <strong>$750</strong></p>
+    <p class="due">Pay within 7 days.</p>
+  </div>
+</section>
+
+<section class="me wrap" id="me" aria-labelledby="me-title">
+  <h2 class="pen" id="me-title">Six online shops run on code I work on.</h2>
+  <div class="me-text">
+    <p>Since June 2021 I've been a developer on the platform behind six shops in Lithuania, Latvia and Estonia. It's still my full-time contract, so I take one app at a time.</p>
+    <p>AI writes a lot of my code too. I read every change and run the tests before it goes in.</p>
+    <p>More than 260 tickets closed there in the last 12 months. Look me up on <a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> and <a href="https://github.com/dagas19">GitHub</a>.</p>
+  </div>
+  <ul class="crossed" aria-label="Things crossed off there">
+    <li><s>Leasing contracts stuck on "pending"</s> <span class="pen">Fixed. Orders recovered.</span></li>
+    <li><s>Users could see other customers' orders</s> <span class="pen">Closed.</span></li>
+    <li><s>The way back from the payment page is broken</s> <span class="pen">Fixed.</span></li>
+    <li><s>Check payments, jobs and alerts before Black Friday</s> <span class="pen">Done. Top risks became fix tickets.</span></li>
+  </ul>
+</section>
+
+<section class="ask wrap" id="questions" aria-labelledby="ask-title">
+  <h2 class="pen" id="ask-title">Fair questions</h2>
+  <dl>
+    <div><dt>Do you have reviews?</dt><dd>Not for this, not yet. You'd be one of my first three clients. That's why it's $750, and why you pay at the end.</dd></div>
+    <div><dt>Have you done Supabase and Stripe?</dt><dd>Not for a paying client. My payment work is on online shops. So I built a small app on both, put five mistakes in it and wrote <a href="./sample-audit.html">the full report</a>. That's what you'd get.</dd></div>
+    <div><dt>Lovable checks security for free.</dt><dd>Run it first, it's useful. It reads your code and settings. I also sign up as two different customers, pay, and see what really happens.</dd></div>
+    <div><dt>Will you tell me to rebuild everything?</dt><dd>I work with what you have. If one part has to go, I tell you which one and why before I touch it.</dd></div>
+    <div><dt>Is my code safe with you?</dt><dd>You invite me from your own account and remove me when you like. I never ask for passwords or live keys. I ask before I use AI on your code. An NDA is fine.</dd></div>
+    <div><dt>What if you find something huge?</dt><dd>$750 stays $750. I tell you what the rest would cost, and you can stop there.</dd></div>
+  </dl>
+</section>
+
+<section class="call" id="call" aria-labelledby="call-title">
+  <div class="wrap">
+    <div class="call-text">
+      <h2 class="pen" id="call-title">Show me<br>your app.</h2>
+      <p class="lead">A free 20-minute Google Meet. You share your screen and click through it. I tell you what I'd check first, and if you need me at all. If you do: two problems fixed in 48 hours, $750, paid when it's done.</p>
+      <div class="here">
+        <picture>
+          <source type="image/webp" srcset="./assets/founder-400.webp">
+          <img src="./assets/founder-400.jpg" width="400" height="400" alt="Dovydas Savickas">
+        </picture>
+        <p><b>Dovydas Savickas</b><br><span id="clock">Las Piñas, Philippines, UTC+8.</span><br>Morning in Europe is my afternoon. Evening in the US is my morning.</p>
+      </div>
+    </div>
+
+    <div class="call-form" id="call-form">
+      <div class="fields">
+        <label>Link to your app <input id="f-link" type="text" inputmode="url" autocomplete="url" placeholder="yourapp.com"></label>
+        <label>What is stuck? <textarea id="f-stuck" rows="2" placeholder="People pay and nothing unlocks"></textarea></label>
+        <fieldset>
+          <legend>Two times that suit you</legend>
+          <label><span class="vh">First time</span><input id="f-t1" type="datetime-local"><small id="h-t1"></small></label>
+          <label><span class="vh">Second time</span><input id="f-t2" type="datetime-local"><small id="h-t2"></small></label>
+        </fieldset>
+      </div>
+      <p class="send"><a class="go" id="send" href="mailto:dovydas@launchsprint.dev?subject=20-minute%20call%20about%20my%20app&amp;body=Hi%20Dovydas%2C%0D%0A%0D%0AI%27d%20like%20to%20show%20you%20my%20app%20on%20a%2020-minute%20Google%20Meet.%0D%0A%0D%0AApp%3A%20%0D%0AWhat%20is%20stuck%3A%20%0D%0A%0D%0ATwo%20times%20that%20suit%20me%20(and%20my%20city)%3A%0D%0A1.%20%0D%0A2.%20%0D%0A">Ask for the call</a></p>
+      <p class="how">This opens an email to me with your answers in it. You press send. I write back with a time and the Meet link, usually within a day.</p>
+      <p class="how">No mail app? <a id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dovydas@launchsprint.dev&amp;su=20-minute%20call%20about%20my%20app">Use Gmail</a><span class="copy"> or <button type="button" id="copy">copy the text</button></span> and send it to <a class="mail" href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a>. Don't like calls? Just write what is stuck.</p>
+      <p class="vh" id="said" role="status"></p>
+    </div>
   </div>
 </section>
 
 </main>
 
-<footer class="site">
+<footer>
   <div class="wrap">
-    <span>Launch Sprint by Dovydas Savickas</span>
-    <span><a href="./sample-audit.html">Sample audit report</a> / <a href="#pricing">Pricing</a> / <a href="#faq">FAQ</a></span>
+    <p><b>Dovydas Savickas</b>, Las Piñas, Philippines. EU citizen from Lithuania.</p>
+    <p class="links"><a href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a> <a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> <a href="https://github.com/dagas19">GitHub</a> <a href="./sample-audit.html">Sample report</a></p>
+    <p>An AI wrote the first version of this page. I didn't like it and made it start again. The crossed-out headlines are from the first one.</p>
+    <p>The check is a careful look by a working developer, not a certified security test.</p>
   </div>
 </footer>
 
-<dialog id="book-dialog" class="book-dialog" aria-labelledby="book-title">
-  <button type="button" class="book-x" data-book-close aria-label="Close">&times;</button>
-  <span class="eyebrow" id="book-eyebrow">Book the 48-hour audit</span>
-  <h2 id="book-title">Email me to book - $750</h2>
-  <p class="book-lead" id="book-lead">Send the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
-  <p class="book-email" id="book-email">dovydas@launchsprint.dev</p>
-  <div class="book-actions">
-    <a class="btn btn-primary" id="book-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=dovydas@launchsprint.dev&su=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Open in Gmail</a>
-    <a class="btn btn-secondary" id="book-mailto" href="mailto:dovydas@launchsprint.dev?subject=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C">Open Mail App</a>
-    <button type="button" class="btn btn-secondary" id="book-copy-email" data-copy="email">Copy Email Address</button>
-    <button type="button" class="btn btn-secondary" id="book-copy-msg" data-copy="message">Copy Prefilled Message</button>
-  </div>
-  <p class="book-status" id="book-status" role="status" aria-live="polite"></p>
-</dialog>
-<script>
-(function () {
-  var EMAIL = 'dovydas@launchsprint.dev';
-  var MODES = {
-    book: {
-      eyebrow: "Book the 48-hour audit",
-      title: "Email me to book - $750",
-      lead: "Send the app link and your launch date. You get a fixed price and a start time within a few hours.",
-      subject: "48-hour audit request",
-      body: "Hi Dovydas,\n\nI'd like to book the 48-hour audit ($750).\n\nApp link:\nLaunch date:\n\nThanks,"
-    },
-    ask: {
-      eyebrow: "No booking needed",
-      title: "Ask a question first",
-      lead: "Tell me in a line or two what is holding up your launch. I reply by email. No call needed.",
-      subject: "Question about my app",
-      body: "Hi Dovydas,\n\nThis is what is holding up my launch:\n\n\nApp link (optional):\n\nThanks,"
-    }
-  };
-  var mode = MODES.book;
-  var dlg = document.getElementById("book-dialog");
-  if (!dlg) return;
-  var status = document.getElementById("book-status");
-  var lastFocus = null;
-  function messageText() {
-    return "To: " + EMAIL + "\nSubject: " + mode.subject + "\n\n" + mode.body;
-  }
-  function setMode(key) {
-    mode = MODES[key];
-    var su = encodeURIComponent(mode.subject), body = encodeURIComponent(mode.body);
-    document.getElementById("book-eyebrow").textContent = mode.eyebrow;
-    document.getElementById("book-title").textContent = mode.title;
-    document.getElementById("book-lead").textContent = mode.lead;
-    document.getElementById("book-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + su + "&body=" + body;
-    document.getElementById("book-mailto").href = "mailto:" + EMAIL + "?subject=" + su + "&body=" + body;
-  }
-  function openBook(trigger, name) {
-    setMode(name || "book");
-    lastFocus = trigger || document.activeElement;
-    status.textContent = "";
-    if (typeof dlg.showModal === "function") {
-      if (!dlg.open) dlg.showModal();
-    } else {
-      dlg.setAttribute("open", "");
-    }
-    var first = document.getElementById("book-gmail");
-    if (first) first.focus();
-  }
-  function closeBook() {
-    if (typeof dlg.close === "function" && dlg.open) dlg.close();
-    else dlg.removeAttribute("open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function copyText(text, btn, label) {
-    function done(ok) {
-      if (ok) {
-        var old = btn.getAttribute("data-label") || btn.textContent;
-        btn.setAttribute("data-label", old);
-        btn.textContent = "Copied!";
-        btn.classList.add("is-copied");
-        status.textContent = label + " copied.";
-        clearTimeout(btn._t);
-        btn._t = setTimeout(function () {
-          btn.textContent = btn.getAttribute("data-label");
-          btn.classList.remove("is-copied");
-        }, 1800);
-      } else {
-        status.textContent = "Copy failed. Select the address above and copy it manually.";
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
-    } else {
-      done(fallbackCopy(text));
-    }
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a");
-    if (a && dlg.contains(a) && (a.getAttribute("href") || "").indexOf("mailto:") === 0) { return; }
-    if (a) {
-      var href = a.getAttribute("href") || "";
-      var isMail = href.indexOf("mailto:") === 0;
-      var isBook = a.hasAttribute("data-book");
-      var isAsk = a.hasAttribute("data-ask");
-      if (isMail || isBook || isAsk) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        openBook(a, isAsk ? "ask" : "book");
-        return;
-      }
-    }
-    if (e.target.closest && e.target.closest("[data-book-close]")) { closeBook(); return; }
-    var copyBtn = e.target.closest && e.target.closest("[data-copy]");
-    if (copyBtn) {
-      var kind = copyBtn.getAttribute("data-copy");
-      if (kind === "email") copyText(EMAIL, copyBtn, "Email address");
-      else copyText(messageText(), copyBtn, "Prefilled message");
-    }
-  });
-  dlg.addEventListener("click", function (e) {
-    if (e.target === dlg) closeBook();
-  });
-  dlg.addEventListener("cancel", function (e) {
-    e.preventDefault();
-    closeBook();
-  });
-  if (location.hash === "#book") openBook(null);
-  if (location.hash === "#ask") openBook(null, "ask");
-})();
-</script>
-
+<script src="./app.js"></script>
 </body>
 </html>

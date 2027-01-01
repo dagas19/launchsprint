@@ -1,124 +1,80 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Live Demo Audit on a Sample AI-Built App - Launch Sprint</title>
-<meta name="description" content="A full sample 48-hour security and production audit of a demo AI-built SaaS (React, Supabase, Stripe): 5 findings with file and line, the attack, the fix and a go-live checklist.">
+<meta name="description" content="The full report you get, on a made-up app: five problems, the exact fix for each, and the list to go through before going live.">
 <link rel="canonical" href="https://launchsprint.dev/sample-audit.html">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://launchsprint.dev/sample-audit.html">
 <meta property="og:site_name" content="Launch Sprint">
-<meta property="og:title" content="Live Demo Audit on a Sample AI-Built App - Launch Sprint">
-<meta property="og:description" content="A 48-hour security and production audit of a fictional demo SaaS (React, Supabase, Stripe): 5 findings with file and line, the attack, the fix and a go-live checklist.">
-<meta name="theme-color" content="#0b1b33">
-<link rel="stylesheet" href="./styles.css">
-<style>
-.report-hero{padding:52px 0 48px;border-bottom:1px solid var(--line)}
-.back{display:inline-block;font-family:var(--mono);font-size:12.5px;color:var(--muted);text-decoration:none;margin-bottom:26px}
-.back:hover{color:var(--ink)}
-.demo-label{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);border:1px solid #efc6ad;padding:6px 10px;border-radius:4px}
-.report-hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.8vw,56px);line-height:1.06;letter-spacing:-.025em;margin:20px 0 18px;max-width:15em}
-.report-hero .lede{max-width:40em;font-size:18px}
-.sev-count{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--ink);font-family:var(--mono);font-size:12.5px;color:var(--muted)}
-.sev-count b{color:var(--ink);font-weight:600}
-.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:64px;padding-top:56px;padding-bottom:88px}
-.toc{position:sticky;top:88px;align-self:start;max-height:calc(100vh - 110px);overflow:auto;font-size:13.5px}
-.toc b{display:block;font-family:var(--mono);font-weight:500;color:var(--muted);margin-bottom:10px;font-size:11.5px;text-transform:uppercase;letter-spacing:.07em}
-.toc a{display:block;padding:5px 0 5px 12px;border-left:1px solid var(--line);color:var(--text);text-decoration:none;line-height:1.35}
-.toc a.sub{padding-left:24px;font-size:13px;color:var(--muted)}
-.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
-.report{min-width:0;max-width:800px;font-size:16.5px}
-.report :not(pre) > code{overflow-wrap:anywhere}
-.report h2{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.15;letter-spacing:-.015em;margin:8px 0 18px}
-.report h3{font-size:20px;font-weight:600;line-height:1.35;margin:40px 0 16px;padding:16px 18px;background:var(--white);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:6px}
-.report h3:has(.t-crit){border-left-color:var(--crit)}
-.report h3:has(.t-high){border-left-color:var(--high)}
-.report h3:has(.t-med){border-left-color:var(--med)}
-.report h3 .tag{margin-left:8px;vertical-align:3px}
-.report p,.report ul,.report ol{margin:0 0 14px}
-.report li{margin-bottom:6px}
-.report hr{border:0;border-top:1px solid var(--line);margin:44px 0}
-.disclaimer{background:var(--accent-soft);border-left:3px solid var(--accent);padding:12px 16px;border-radius:4px;color:var(--ink);font-weight:500}
-.footnote{font-size:14px;color:var(--muted);font-style:italic}
-.tbl{overflow-x:auto;margin:0 0 18px;background:var(--white);border:1px solid var(--line);border-radius:6px}
-.tbl table{border-collapse:collapse;width:100%;font-size:15px}
-.tbl th,.tbl td{text-align:left;padding:10px 14px;border-top:1px solid var(--line);vertical-align:top}
-.tbl thead th{border-top:0;background:var(--paper-2);color:var(--muted);font-family:var(--mono);font-weight:500;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.tbl tbody tr:first-child td{border-top:0}
-.tbl thead + tbody tr:first-child td{border-top:1px solid var(--line)}
-.checks{list-style:none;padding-left:0}
-.checks li{display:flex;gap:10px;align-items:flex-start}
-.box{flex:none;width:16px;height:16px;border:1.5px solid var(--line-strong);background:var(--white);border-radius:3px;margin-top:4px}
-.cta-box{margin-top:56px;background:var(--navy);color:var(--on-navy);border-radius:10px;padding:40px}
-.cta-box .eyebrow{color:var(--accent-light)}
-.report .cta-box h2{color:#fff;margin:12px 0 12px;font-size:34px}
-.cta-box .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-@media (max-width:1000px){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
-@media (max-width:720px){.report-hero{padding:36px 0 36px}.report{font-size:16px}.report h2{font-size:27px}.report h3{font-size:18px;padding:14px}.cta-box{padding:26px 22px}.report .cta-box h2{font-size:28px}.cta-box .btn{width:100%}}
-@media print{
-  .top,.toc,.cta-box .ctas,.back,.skip{display:none!important}
-  body{font-size:11pt;background:#fff}
-  .report-hero{padding:0 0 12px;border-bottom:2px solid #0b1b33}
-  .report-hero h1{color:#0b1b33}
-  .layout{display:block;padding:16px 0}
-  .code pre{background:#f6f8fb;color:#1f2328;border:1px solid #cdd5e0;white-space:pre-wrap;word-break:break-word}
-  .code .add{color:#067a46;background:none} .code .del{color:#b42318;background:none}
-  .report h3,.code,.tbl,tr{break-inside:avoid}
-  .report h2{break-after:avoid}
-  .cta-box{background:#fff;color:#1f2328;border:1px solid #cdd5e0} .cta-box h2{color:#0b1b33}
-  a{color:inherit;text-decoration:none}
-}
-</style>
+<meta property="og:title" content="Can this app go live? No.">
+<meta property="og:description" content="The full report you get, on a made-up app: five problems, the exact fix for each, and the list to go through before going live.">
+<meta property="og:image" content="https://launchsprint.dev/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./assets/icon-180.png">
+<link rel="preload" href="./assets/marker-bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="./styles.css?v=2">
+<link rel="stylesheet" href="./report.css">
 </head>
 <body>
 <a class="skip" href="#report">Skip to report</a>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="./index.html" aria-label="Launch Sprint home"><b>Launch Sprint</b> <small>by Dovydas Savickas</small></a>
-    <nav class="nav" aria-label="Main">
-      <a href="./index.html#problems">What breaks</a>
-      <a href="./index.html#pricing">Pricing</a>
-      <a href="./index.html#how">How it works</a>
-      <a href="./index.html#faq">FAQ</a>
-    </nav>
-    <a class="btn btn-primary btn-sm" data-book href="./index.html#contact">Book the $750 audit</a>
-  </div>
+
+<header class="top wrap">
+  <a class="name" href="./index.html"><b>Dovydas Savickas</b> <span>Launch Sprint</span></a>
+  <nav aria-label="Main">
+    <a href="./index.html">Home</a>
+    <a href="./index.html#me">Who I am</a>
+    <a href="./index.html#call">Show me your app</a>
+  </nav>
 </header>
 
-<section class="report-hero">
-  <div class="wrap">
-    <a class="back" href="./index.html">&larr; Back to Launch Sprint</a><br>
-    <span class="demo-label">Live Demo Audit on a Sample AI-Built App</span>
-    <h1>Sample 48-Hour Launch Sprint Audit Report</h1>
-    <p class="lede">ProposalPad is a small fictional SaaS (Vite + React, Supabase, Stripe, Node) built only for this demo, with the five mistakes that most often block a launch. This is the full report a client gets, with the same structure and depth.</p>
-    <p class="sev-count"><span><b>5</b> findings</span><span class="tag t-crit">3 Critical</span><span class="tag t-high">1 High</span><span class="tag t-med">1 Medium</span><span>Verdict: <b>not ready to go live</b></span></p>
+<section class="hero wrap">
+  <p class="was"><span class="vh">Crossed out: </span><s>Sample 48-Hour Launch Sprint Audit Report</s></p>
+  <h1 class="pen"><span>Can</span> <span>this</span> <span>app</span> <span>go</span> <span>live?</span> <span class="no">No.</span></h1>
+  <div class="short">
+    <div>
+      <p><b>Live Demo Audit on a Sample AI-Built App</b></p>
+      <p>This is the full report you get. ProposalPad is fictional. It was built only for this demo, with five mistakes in it.</p>
+      <p>Here I only read the code. On your app I also sign up as two different customers and try it.</p>
+    </div>
+    <ol>
+      <li><a href="#f1-database-policies-let-anyone-read-and-write-every-custome">Anyone can read and change every customer's invoices.</a></li>
+      <li><a href="#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow">You can pay for the cheap plan and get the expensive one.</a></li>
+      <li><a href="#f3-supabase-service-role-key-is-shipped-in-the-browser-criti">The key to the whole database is in the public website code.</a></li>
+      <li><a href="#f4-ai-endpoint-is-open-to-the-whole-internet-high">A stranger can run up the AI bill.</a></li>
+      <li><a href="#f5-open-cors-no-security-headers-open-redirect-through-strip">The payment page can send people to a fake site.</a></li>
+    </ol>
   </div>
 </section>
 
 <div class="wrap layout">
   <nav class="toc" aria-label="Report contents">
-    <b>Contents</b>
-    <a href="#1-executive-summary">1. Executive summary</a>
-    <a href="#2-scope-and-method">2. Scope and method</a>
-    <a href="#3-findings-summary">3. Findings summary</a>
-    <a href="#4-severity-scale">4. Severity scale</a>
-    <a href="#5-findings">5. Findings</a>
+    <a href="#1-the-short-answer">1. The short answer</a>
+    <a href="#2-what-i-read">2. What I read</a>
+    <a href="#3-the-five-problems">3. The five problems</a>
+    <a href="#4-what-the-labels-mean">4. What the labels mean</a>
+    <a href="#5-each-problem-and-its-fix">5. Each problem and its fix</a>
     <a href="#f1-database-policies-let-anyone-read-and-write-every-custome" class="sub">F1 - Database policies let anyone read and write every customer's data</a>
     <a href="#f2-stripe-webhook-has-no-signature-check-and-trusts-the-brow" class="sub">F2 - Stripe webhook has no signature check and trusts the browser's plan</a>
     <a href="#f3-supabase-service-role-key-is-shipped-in-the-browser-criti" class="sub">F3 - Supabase service role key is shipped in the browser</a>
     <a href="#f4-ai-endpoint-is-open-to-the-whole-internet-high" class="sub">F4 - AI endpoint is open to the whole internet</a>
     <a href="#f5-open-cors-no-security-headers-open-redirect-through-strip" class="sub">F5 - Open CORS, no security headers, open redirect through Stripe</a>
-    <a href="#6-fixed-inside-the-audit-price-the-2-worst-blockers">6. Fixed inside the audit price: the 2 worst blockers</a>
-    <a href="#7-production-go-live-checklist">7. Production Go-Live Checklist</a>
+    <a href="#6-the-two-fixes-in-the-price">6. The two fixes in the price</a>
+    <a href="#7-before-you-go-live">7. Before you go live</a>
     <a href="#8-next-step">8. Next step</a>
   </nav>
   <main class="report" id="report">
 <p class="disclaimer">ProposalPad is a fictional app built only for this demo. It is not a client and it has no real users.</p>
-<p><strong>48-Hour Launch Sprint Audit - Security and Production Review</strong></p>
-<div class="tbl"><table><tbody><tr><td>App</td><td>ProposalPad (AI proposal and invoice generator)</td></tr><tr><td>Stack</td><td>Vite + React + TypeScript, Supabase (auth + Postgres), Stripe Checkout, Node / Express API</td></tr><tr><td>Code reviewed</td><td><code>app/</code> folder in this repo</td></tr><tr><td>Prepared by</td><td>Dovydas Savickas</td></tr><tr><td>Date</td><td>25 Dec 2026</td></tr></tbody></table></div>
+<p><strong>The 48-hour check</strong></p>
+<div class="tbl"><table><tbody><tr><td>App</td><td>ProposalPad (AI proposal and invoice generator)</td></tr><tr><td>Stack</td><td>Vite + React + TypeScript, Supabase (auth + Postgres), Stripe Checkout, Node / Express API</td></tr><tr><td>Code read</td><td>The whole demo app</td></tr><tr><td>Prepared by</td><td>Dovydas Savickas</td></tr><tr><td>Date</td><td>25 Dec 2026</td></tr></tbody></table></div>
 <hr>
-<h2 id="1-executive-summary">1. Executive summary</h2>
+<h2 id="1-the-short-answer">1. The short answer</h2>
 <p><strong>Can ProposalPad go live today? No.</strong></p>
 <p>I found <strong>5 blockers</strong>. Three of them are Critical. Together, the Critical issues let a stranger:</p>
 <ul>
@@ -127,11 +83,11 @@
 <li>take full admin control of the database, using a key that is already inside the public website code.</li>
 </ul>
 <p>The other two let anyone on the internet run up your AI bill, and let attackers use your real Stripe checkout page to send your users to a fake site.</p>
-<p>The good news: all five are common in apps built fast with AI tools, and all five have small, clear fixes. The total fix work is about 1.5 to 2 days. Two of the fixes (the worst two) are already included in the audit price - see section 6.</p>
-<p>After the fixes, the app needs one more pass with the Go-Live Checklist in section 7 before launch.</p>
+<p>The good news: all five are common in apps built fast with AI tools, and all five have small, clear fixes. The total fix work is about 1.5 to 2 days. Two of the fixes are already in the price - see section 6.</p>
+<p>After the fixes, the app needs one more pass with the go-live checklist in section 7 before launch.</p>
 <hr>
-<h2 id="2-scope-and-method">2. Scope and method</h2>
-<p><strong>What I read (static review of the code):</strong></p>
+<h2 id="2-what-i-read">2. What I read</h2>
+<p><strong>The code, without running it (static review):</strong></p>
 <ul>
 <li>The whole repo: frontend (<code>src/</code>), API server (<code>server/</code>), config (<code>package.json</code>, <code>vite.config.ts</code>, <code>index.html</code>, README env list).</li>
 <li>Database: <code>supabase/migrations/0001_init.sql</code> (tables, Row Level Security, policies).</li>
@@ -149,18 +105,18 @@
 <li>Business logic outside the files above.</li>
 </ul>
 <hr>
-<h2 id="3-findings-summary">3. Findings summary</h2>
+<h2 id="3-the-five-problems">3. The five problems</h2>
 <div class="tbl"><table><thead><tr><th>ID</th><th>Title</th><th>Severity</th><th>Where (file:line)</th><th>Fix effort</th></tr></thead><tbody><tr><td>F1</td><td>Database policies let anyone read and write every customer's data; users can set their own plan</td><td><span class="tag t-crit">Critical</span></td><td><code>supabase/migrations/0001_init.sql:37-44</code></td><td>2-3 h</td></tr><tr><td>F2</td><td>Stripe webhook has no signature check and trusts the plan the browser picked</td><td><span class="tag t-crit">Critical</span></td><td><code>server/routes/stripeWebhook.js:7-12</code>, <code>server/routes/checkout.js:8-16</code>, <code>server/index.js:10</code></td><td>3-4 h</td></tr><tr><td>F3</td><td>Supabase service role (admin) key is shipped in the browser JS</td><td><span class="tag t-crit">Critical</span></td><td><code>src/lib/supabaseAdmin.ts:5-9</code>, <code>src/pages/Dashboard.tsx:19</code></td><td>1 h + key rotation</td></tr><tr><td>F4</td><td>AI endpoint is open to the whole internet: no login, no rate limit, no size cap</td><td><span class="tag t-high">High</span></td><td><code>server/routes/generate.js:5-16</code>, <code>server/index.js:10</code>, <code>server/index.js:14</code></td><td>2-3 h</td></tr><tr><td>F5</td><td>Open CORS, no security headers, open redirect through Stripe Checkout</td><td><span class="tag t-med">Medium</span></td><td><code>server/index.js:9</code>, <code>server/routes/checkout.js:8</code>, <code>server/routes/checkout.js:14-15</code></td><td>1-2 h</td></tr></tbody></table></div>
 <p>Effort is my estimate for one developer who knows the stack, including testing.</p>
 <hr>
-<h2 id="4-severity-scale">4. Severity scale</h2>
+<h2 id="4-what-the-labels-mean">4. What the labels mean</h2>
 <ul>
 <li><strong>Critical</strong> - a stranger can steal data, take money, or take control, with no special access. Must be fixed before launch.</li>
 <li><strong>High</strong> - real money or service loss is easy to cause. Must be fixed before launch.</li>
 <li><strong>Medium</strong> - needs extra steps (for example, tricking a user), or makes other attacks easier. Fix before launch or in the first week, with a date.</li>
 </ul>
 <hr>
-<h2 id="5-findings">5. Findings</h2>
+<h2 id="5-each-problem-and-its-fix">5. Each problem and its fix</h2>
 <h3 id="f1-database-policies-let-anyone-read-and-write-every-custome">F1 - Database policies let anyone read and write every customer's data <span class="tag t-crit">Critical</span></h3>
 <p><strong>Why Critical:</strong> all proposals (client names, emails, prices) and all invoices of every customer are open to anyone who has the public anon key. The anon key is in the website code by design, so this means anyone on the internet. On top of that, every user can make themselves a paid customer for free.</p>
 <p><strong>Where:</strong></p>
@@ -171,7 +127,7 @@
 <li><code>supabase/migrations/0001_init.sql:37-38</code> - policy <code>&quot;profiles update own&quot;</code> lets a user update their whole own row, and that row holds <code>plan</code> (<code>supabase/migrations/0001_init.sql:6</code>).</li>
 </ul>
 <p>RLS is turned on (lines 30-32), which looks safe in the Supabase dashboard, but <code>using (true)</code> means "allow every row".</p>
-<p><strong>Exploit scenario:</strong></p>
+<p><strong>How a stranger does it:</strong></p>
 <ol start="1">
 <li>Open the live site, open the browser DevTools, and copy the anon key from any request to <code>*.supabase.co</code> (header <code>apikey</code>).</li>
 <li>Read every customer's proposals, with no login:<div class="code"><span class="lang">bash</span><pre><code>curl &quot;https://&lt;project&gt;.supabase.co/rest/v1/proposals?select=*&quot; \
@@ -183,8 +139,8 @@
   -H &quot;apikey: &lt;ANON_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;MY_ACCESS_TOKEN&gt;&quot; \
   -H &quot;Content-Type: application/json&quot; -d &#x27;{&quot;plan&quot;: &quot;agency&quot;}&#x27;</code></pre></div></li>
 </ol>
-<p><strong>Business impact:</strong> a full data breach of every customer's client list and pricing. Under GDPR this is a reportable breach. Paid plans can be taken for free. Invoice data can be changed, so you can no longer trust your own records.</p>
-<p><strong>Remediation:</strong> add a new migration. Do not edit <code>0001</code> if it already ran in production.</p>
+<p><strong>What it costs you:</strong> a full data breach of every customer's client list and pricing. Under GDPR this is a reportable breach. Paid plans can be taken for free. Invoice data can be changed, so you can no longer trust your own records.</p>
+<p><strong>The fix:</strong> add a new migration. Do not edit <code>0001</code> if it already ran in production.</p>
 <div class="code"><span class="lang">diff</span><pre><code><span class="add">+-- supabase/migrations/0002_fix_rls.sql</span>
 <span class="add">+</span>
 <span class="add">+drop policy &quot;proposals all&quot; on public.proposals;</span>
@@ -252,7 +208,7 @@ rollback;</code></pre></div></li>
 <li>No idempotency: if Stripe sends the same event twice (it does retry), the server writes a second invoice (<code>server/routes/stripeWebhook.js:13-17</code>).</li>
 <li><code>server/routes/stripeWebhook.js:10</code> - a body with no <code>data.object.metadata</code> throws a TypeError inside an <code>async</code> handler. Express 4 does not catch errors from async handlers, so this is an unhandled rejection and Node stops the process: one small request takes the whole API down.</li>
 </ul>
-<p><strong>Exploit scenario:</strong></p>
+<p><strong>How a stranger does it:</strong></p>
 <p>Way A - fake webhook, no payment at all:</p>
 <div class="code"><span class="lang">bash</span><pre><code>curl -X POST https://api.proposalpad.example/api/stripe/webhook \
   -H &quot;Content-Type: application/json&quot; \
@@ -266,8 +222,8 @@ rollback;</code></pre></div></li>
   -d &#x27;{&quot;userId&quot;:&quot;&lt;my-user-id&gt;&quot;,&quot;plan&quot;:&quot;agency&quot;,&quot;priceId&quot;:&quot;&lt;pro-price-id&gt;&quot;,
        &quot;successUrl&quot;:&quot;https://proposalpad.example/&quot;,&quot;cancelUrl&quot;:&quot;https://proposalpad.example/&quot;}&#x27;</code></pre></div>
 <p>The user pays the Pro price in the real Stripe page, and the webhook gives them Agency, because it reads <code>plan</code> from metadata. They can also send someone else's <code>userId</code>.</p>
-<p><strong>Business impact:</strong> lost revenue on every plan, wrong invoices in your records, and paid features given away. With Way A you would see nothing in Stripe, because Stripe never sent those events.</p>
-<p><strong>Remediation:</strong></p>
+<p><strong>What it costs you:</strong> lost revenue on every plan, wrong invoices in your records, and paid features given away. With Way A you would see nothing in Stripe, because Stripe never sent those events.</p>
+<p><strong>The fix:</strong></p>
 <ol start="1">
 <li>Mount the webhook with the raw body, <strong>before</strong> <code>express.json()</code>:</li>
 </ol>
@@ -438,15 +394,15 @@ rollback;</code></pre></div></li>
 <li><code>src/pages/Dashboard.tsx:3</code> and <code>:19</code> - the dashboard imports and calls it, so the key is in the bundle for every visitor (logged in or not).</li>
 </ul>
 <p>The comment on <code>src/lib/supabaseAdmin.ts:3</code> shows why it was added: to make the stats work "without RLS getting in the way". This is a very common shortcut in AI-built apps.</p>
-<p><strong>Exploit scenario:</strong></p>
+<p><strong>How a stranger does it:</strong></p>
 <ol start="1">
 <li>Open the site, DevTools &gt; Sources, search the main JS file for <code>supabase.co</code>. The service role key sits next to the URL.</li>
 <li>Use it like the anon key, but now nothing is blocked:<div class="code"><span class="lang">bash</span><pre><code>curl &quot;https://&lt;project&gt;.supabase.co/rest/v1/profiles?select=*&quot; \
   -H &quot;apikey: &lt;SERVICE_ROLE_KEY&gt;&quot; -H &quot;Authorization: Bearer &lt;SERVICE_ROLE_KEY&gt;&quot;</code></pre></div></li>
 <li>With <code>supabase-js</code> and this key, the attacker can also call the auth admin API: list all users and their emails, delete users, or create users.</li>
 </ol>
-<p><strong>Business impact:</strong> total loss of control over customer data. Bots scan public JS bundles for keys, so assume the key is already known. This is the worst finding in the report.</p>
-<p><strong>Remediation:</strong></p>
+<p><strong>What it costs you:</strong> total loss of control over customer data. Bots scan public JS bundles for keys, so assume the key is already known. This is the worst finding in the report.</p>
+<p><strong>The fix:</strong></p>
 <ol start="1">
 <li>Remove the admin client from the frontend. With F1 fixed, the normal client already returns only the user's own rows, so the stats work without admin rights:</li>
 </ol>
@@ -503,7 +459,7 @@ grep -rl &quot;&lt;first 12 characters of the old key&gt;&quot; dist/</code></pr
 <li><code>server/routes/generate.js:12</code> - every call is paid with your server key <code>AI_API_KEY</code>.</li>
 <li><code>server/routes/generate.js:8</code> and <code>:24-25</code> - errors from the AI provider are not handled. A network error or a non-JSON reply crashes the API process (Express 4 does not catch errors in async handlers).</li>
 </ul>
-<p><strong>Exploit scenario:</strong></p>
+<p><strong>How a stranger does it:</strong></p>
 <ol start="1">
 <li>Find the endpoint in DevTools (Network tab, click "Generate").</li>
 <li>Run a loop from any machine, no login:<div class="code"><span class="lang">bash</span><pre><code>while true; do
@@ -513,8 +469,8 @@ grep -rl &quot;&lt;first 12 characters of the old key&gt;&quot; dist/</code></pr
 done</code></pre></div></li>
 <li>Or simpler: use it as a free AI API for their own product. The cost is billed to you.</li>
 </ol>
-<p><strong>Business impact:</strong> an AI bill with no upper limit, and the feature stops working for paying users when the provider limit or budget is hit. Nothing in the app would alert you.</p>
-<p><strong>Remediation:</strong></p>
+<p><strong>What it costs you:</strong> an AI bill with no upper limit, and the feature stops working for paying users when the provider limit or budget is hit. Nothing in the app would alert you.</p>
+<p><strong>The fix:</strong></p>
 <ol start="1">
 <li>A small auth middleware that checks the Supabase access token:</li>
 </ol>
@@ -606,14 +562,14 @@ done</code></pre></div></li>
 <li><code>server/routes/checkout.js:8</code> and <code>:14-15</code> - <code>successUrl</code> and <code>cancelUrl</code> come from the request body and go to Stripe with no check.</li>
 <li><code>server/routes/checkout.js:20</code> - raw error messages from Stripe are sent to the caller.</li>
 </ul>
-<p><strong>Exploit scenario (open redirect):</strong></p>
+<p><strong>How a stranger does it (open redirect):</strong></p>
 <ol start="1">
 <li>The attacker calls <code>/api/checkout</code> with <code>&quot;successUrl&quot;:&quot;https://proposalpad-billing.example/login&quot;</code> (a fake login page they control). Today this needs no login at all.</li>
 <li>They get back a real <code>checkout.stripe.com</code> link and send it to your users: "Your plan payment failed, please update your card".</li>
 <li>The user sees a real Stripe page with your name and logo, pays, and is then sent to the fake site, which asks them to "log in again". The trust comes from your real Stripe page.</li>
 </ol>
-<p><strong>Business impact:</strong> stolen user passwords and payments that look like they came from you, support load, and damage to your name. Missing headers also mean the app can be framed (clickjacking) and has no protection layer if a script injection bug appears later.</p>
-<p><strong>Remediation</strong> (add the package with <code>npm install helmet</code>):</p>
+<p><strong>What it costs you:</strong> stolen user passwords and payments that look like they came from you, support load, and damage to your name. Missing headers also mean the app can be framed (clickjacking) and has no protection layer if a script injection bug appears later.</p>
+<p><strong>The fix</strong> (add the package with <code>npm install helmet</code>):</p>
 <div class="code"><span class="lang">diff</span><pre><code> // server/index.js
  import express from &#x27;express&#x27;
  import cors from &#x27;cors&#x27;
@@ -648,15 +604,15 @@ done</code></pre></div></li>
 <li>Check the frontend domain on securityheaders.com (or <code>curl -I</code>) for the same headers.</li>
 </ol>
 <hr>
-<h2 id="6-fixed-inside-the-audit-price-the-2-worst-blockers">6. Fixed inside the audit price: the 2 worst blockers</h2>
-<p>These two are included in the audit price, done as a pull request with the tests from the "How to verify" parts:</p>
+<h2 id="6-the-two-fixes-in-the-price">6. The two fixes in the price</h2>
+<p>On a real job you pick one of the two, the problem that annoys you most, and I pick the most dangerous one. This app has no owner to ask, so I took the two most dangerous. You get them as a pull request with the tests from the "How to verify" parts:</p>
 <ol start="1">
 <li><strong>F3 - service role key out of the browser, and key rotation.</strong> This is the worst one: while that key is public, nothing else in the app is safe. I remove the admin client, clean the env vars, guide you through the rotation in your Supabase dashboard (it needs your login), and confirm the old key returns <code>401</code>.</li>
-<li><strong>F1 - Row Level Security on proposals, invoices and profiles, and the <code>plan</code> column lock.</strong> With F3 fixed, this is what stands between the public anon key and every customer's data. I add migration <code>0002_fix_rls.sql</code> and run the SQL checks above.</li>
+<li><strong>F1 - Row Level Security on proposals, invoices and profiles, and a lock on the plan column.</strong> With F3 fixed, this is what stands between the public anon key and every customer's data. I add migration <code>0002_fix_rls.sql</code> and run the SQL checks above.</li>
 </ol>
-<p>Why these two and not F2: F1 and F3 together are a full data breach of every customer. F2 costs you revenue, which is serious, but it does not expose other people's data. F2, F4 and F5 are in the Fix &amp; Launch Sprint below.</p>
+<p>Why these two and not F2: F1 and F3 together are a full data breach of every customer. F2 costs you revenue, which is serious, but it does not expose other people's data. F2, F4 and F5 are the rest of the list, see section 8.</p>
 <hr>
-<h2 id="7-production-go-live-checklist">7. Production Go-Live Checklist</h2>
+<h2 id="7-before-you-go-live">7. Before you go live</h2>
 <p><strong>Database and keys</strong></p>
 <ul class="checks">
 <li><span class="box" aria-hidden="true"></span>RLS is enabled on every table in <code>public</code>, and no policy uses <code>using (true)</code> on user data</li>
@@ -699,166 +655,29 @@ done</code></pre></div></li>
 </ul>
 <hr>
 <h2 id="8-next-step">8. Next step</h2>
-<p><strong>Fix &amp; Launch Sprint (fixed quote).</strong> I fix F2, F4 and F5, add the tests from this report, and work through the Go-Live Checklist with you until every box is ticked. You get one fixed price agreed before I start, a pull request for each fix, and a short launch note that lists what was checked.</p>
-<p>To start: reply to this report, and I send the fixed quote and the start date.</p>
+<p><strong>The rest of the list, for one fixed price.</strong> I fix F2, F4 and F5, add the tests from this report, and work through the go-live checklist with you until every box is ticked. You get one fixed price agreed before I start, a pull request for each fix, and a short launch note that lists what was checked.</p>
+<p>To start: reply to this report, and I send the price and the start date. Or give the list to any other developer. It is yours.</p>
 <hr>
 <p class="footnote">This report is based on a static review of the code listed in section 2, on the date above. It is not a penetration test and does not guarantee that no other issues exist.</p>
-    <div class="cta-box">
-      <span class="eyebrow">Your app next</span>
-      <h2>Want this report for your app?</h2>
-      <p>Book the 48-hour audit: a fixed $750 (introductory price for the first 3 clients, then $1,500). You get the written report ranked by risk, a 10-minute screen recording, and the 2 worst blockers fixed inside the price.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" data-book href="./index.html#contact">Book the $750 48-hour audit</a>
-        <a class="btn btn-ghost" data-ask href="mailto:dovydas@launchsprint.dev?subject=Question%20about%20my%20app&body=Hi%20Dovydas%2C%0A%0AThis%20is%20what%20is%20holding%20up%20my%20launch%3A%0A%0A%0AApp%20link%20%28optional%29%3A%0A%0AThanks%2C">Ask a question first</a>
-        <a class="btn btn-ghost" href="./index.html#pricing">See all pricing</a>
-      </div>
-    </div>
   </main>
 </div>
 
-<footer class="site">
+<section class="call end" aria-labelledby="call-title">
   <div class="wrap">
-    <span>Launch Sprint by Dovydas Savickas</span>
-    <span><a href="./index.html">Home</a> / <a href="./index.html#pricing">Pricing</a> / <a href="./index.html#contact">Contact</a></span>
+    <h2 class="pen" id="call-title">Show me<br>your app.</h2>
+    <div>
+      <p class="lead">I check all of it and fix two problems in 48 hours. You pay $750 when it's done. After my first three clients it's $1,100.</p>
+      <p class="send"><a class="go" href="./index.html#call">Ask for a call</a></p>
+      <p class="how">Free, 20 minutes, on Google Meet. Or write to <a class="mail" href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Dovydas Savickas</b>, Las Piñas, Philippines. EU citizen from Lithuania.</p>
+    <p class="links"><a href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a> <a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> <a href="https://github.com/dagas19">GitHub</a> <a href="./index.html">Home</a></p>
   </div>
 </footer>
-
-<dialog id="book-dialog" class="book-dialog" aria-labelledby="book-title">
-  <button type="button" class="book-x" data-book-close aria-label="Close">&times;</button>
-  <span class="eyebrow" id="book-eyebrow">Book the 48-hour audit</span>
-  <h2 id="book-title">Email me to book - $750</h2>
-  <p class="book-lead" id="book-lead">Send the app link and your launch date. You get a fixed price and a start time within a few hours.</p>
-  <p class="book-email" id="book-email">dovydas@launchsprint.dev</p>
-  <div class="book-actions">
-    <a class="btn btn-primary" id="book-gmail" href="https://mail.google.com/mail/?view=cm&fs=1&to=dovydas@launchsprint.dev&su=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C" target="_blank" rel="noopener">Open in Gmail</a>
-    <a class="btn btn-secondary" id="book-mailto" href="mailto:dovydas@launchsprint.dev?subject=48-hour%20audit%20request&body=Hi%20Dovydas%2C%0A%0AI%27d%20like%20to%20book%20the%2048-hour%20audit%20%28%24750%29.%0A%0AApp%20link%3A%0ALaunch%20date%3A%0A%0AThanks%2C">Open Mail App</a>
-    <button type="button" class="btn btn-secondary" id="book-copy-email" data-copy="email">Copy Email Address</button>
-    <button type="button" class="btn btn-secondary" id="book-copy-msg" data-copy="message">Copy Prefilled Message</button>
-  </div>
-  <p class="book-status" id="book-status" role="status" aria-live="polite"></p>
-</dialog>
-<script>
-(function () {
-  var EMAIL = 'dovydas@launchsprint.dev';
-  var MODES = {
-    book: {
-      eyebrow: "Book the 48-hour audit",
-      title: "Email me to book - $750",
-      lead: "Send the app link and your launch date. You get a fixed price and a start time within a few hours.",
-      subject: "48-hour audit request",
-      body: "Hi Dovydas,\n\nI'd like to book the 48-hour audit ($750).\n\nApp link:\nLaunch date:\n\nThanks,"
-    },
-    ask: {
-      eyebrow: "No booking needed",
-      title: "Ask a question first",
-      lead: "Tell me in a line or two what is holding up your launch. I reply by email. No call needed.",
-      subject: "Question about my app",
-      body: "Hi Dovydas,\n\nThis is what is holding up my launch:\n\n\nApp link (optional):\n\nThanks,"
-    }
-  };
-  var mode = MODES.book;
-  var dlg = document.getElementById("book-dialog");
-  if (!dlg) return;
-  var status = document.getElementById("book-status");
-  var lastFocus = null;
-  function messageText() {
-    return "To: " + EMAIL + "\nSubject: " + mode.subject + "\n\n" + mode.body;
-  }
-  function setMode(key) {
-    mode = MODES[key];
-    var su = encodeURIComponent(mode.subject), body = encodeURIComponent(mode.body);
-    document.getElementById("book-eyebrow").textContent = mode.eyebrow;
-    document.getElementById("book-title").textContent = mode.title;
-    document.getElementById("book-lead").textContent = mode.lead;
-    document.getElementById("book-gmail").href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + EMAIL + "&su=" + su + "&body=" + body;
-    document.getElementById("book-mailto").href = "mailto:" + EMAIL + "?subject=" + su + "&body=" + body;
-  }
-  function openBook(trigger, name) {
-    setMode(name || "book");
-    lastFocus = trigger || document.activeElement;
-    status.textContent = "";
-    if (typeof dlg.showModal === "function") {
-      if (!dlg.open) dlg.showModal();
-    } else {
-      dlg.setAttribute("open", "");
-    }
-    var first = document.getElementById("book-gmail");
-    if (first) first.focus();
-  }
-  function closeBook() {
-    if (typeof dlg.close === "function" && dlg.open) dlg.close();
-    else dlg.removeAttribute("open");
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function fallbackCopy(text) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.top = "-1000px";
-    document.body.appendChild(ta);
-    ta.select();
-    var ok = false;
-    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
-    document.body.removeChild(ta);
-    return ok;
-  }
-  function copyText(text, btn, label) {
-    function done(ok) {
-      if (ok) {
-        var old = btn.getAttribute("data-label") || btn.textContent;
-        btn.setAttribute("data-label", old);
-        btn.textContent = "Copied!";
-        btn.classList.add("is-copied");
-        status.textContent = label + " copied.";
-        clearTimeout(btn._t);
-        btn._t = setTimeout(function () {
-          btn.textContent = btn.getAttribute("data-label");
-          btn.classList.remove("is-copied");
-        }, 1800);
-      } else {
-        status.textContent = "Copy failed. Select the address above and copy it manually.";
-      }
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
-    } else {
-      done(fallbackCopy(text));
-    }
-  }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a");
-    if (a && dlg.contains(a) && (a.getAttribute("href") || "").indexOf("mailto:") === 0) { return; }
-    if (a) {
-      var href = a.getAttribute("href") || "";
-      var isMail = href.indexOf("mailto:") === 0;
-      var isBook = a.hasAttribute("data-book");
-      var isAsk = a.hasAttribute("data-ask");
-      if (isMail || isBook || isAsk) {
-        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-        e.preventDefault();
-        openBook(a, isAsk ? "ask" : "book");
-        return;
-      }
-    }
-    if (e.target.closest && e.target.closest("[data-book-close]")) { closeBook(); return; }
-    var copyBtn = e.target.closest && e.target.closest("[data-copy]");
-    if (copyBtn) {
-      var kind = copyBtn.getAttribute("data-copy");
-      if (kind === "email") copyText(EMAIL, copyBtn, "Email address");
-      else copyText(messageText(), copyBtn, "Prefilled message");
-    }
-  });
-  dlg.addEventListener("click", function (e) {
-    if (e.target === dlg) closeBook();
-  });
-  dlg.addEventListener("cancel", function (e) {
-    e.preventDefault();
-    closeBook();
-  });
-  if (location.hash === "#book") openBook(null);
-})();
-</script>
-
 </body>
 </html>
