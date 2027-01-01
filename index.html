@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>I fix apps that AI almost finished - Dovydas Savickas, Launch Sprint</title>
-<meta name="description" content="Built an app with Lovable, Bolt, Cursor or Claude and something still breaks? I check all of it and fix two problems in 48 hours. You pay $750 when it's done.">
+<meta name="description" content="Built an app with Lovable, Bolt, Cursor or Claude and something still breaks? I check all of it and fix two problems in 48 hours for $750. Not fixed? You don't pay.">
 <link rel="canonical" href="https://launchsprint.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://launchsprint.dev/">
 <meta property="og:site_name" content="Launch Sprint">
 <meta property="og:title" content="I fix apps that AI almost finished">
-<meta property="og:description" content="I check your app and fix two problems in 48 hours. You pay $750 when it's done. Starts with a free 20-minute Google Meet.">
+<meta property="og:description" content="I check your app and fix two problems in 48 hours for $750. Not fixed? You don't pay. Starts with a free 20-minute Google Meet.">
 <meta property="og:image" content="https://launchsprint.dev/assets/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,17 +20,25 @@
 <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="./assets/icon-180.png">
 <link rel="preload" href="./assets/marker-bold.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="./styles.css?v=3">
+<link rel="stylesheet" href="./styles.css?v=4">
 <script>document.documentElement.className = "js"</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<svg hidden aria-hidden="true">
+  <symbol id="i-invoices" viewBox="0 0 20 20"><path d="M12.25 2.75H5v14.5h11V6.5zM12.25 2.75V6.5H16M7.75 10h5.5M7.75 13.25h5.5"/></symbol>
+  <symbol id="i-plan" viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M2.5 8.25h15M5.5 12.25h3"/></symbol>
+  <symbol id="i-writer" viewBox="0 0 20 20"><path d="M3.25 16.75l.9-3.7 9.3-9.3a1.7 1.7 0 0 1 2.4 0l.4.4a1.7 1.7 0 0 1 0 2.4l-9.3 9.3zM12 5.25L14.75 8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 20 20"><rect x="4.25" y="9" width="11.5" height="7.75" rx="1.75"/><path d="M6.75 9V6.5a3.25 3.25 0 0 1 6.5 0V9"/></symbol>
+  <symbol id="i-search" viewBox="0 0 20 20"><circle cx="8.75" cy="8.75" r="5.25"/><path d="M12.75 12.75l4 4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></symbol>
+</svg>
+
 <header class="top wrap">
   <a class="name" href="./index.html"><b>Dovydas Savickas</b> <span>Launch Sprint</span></a>
   <nav aria-label="Main">
     <a href="./sample-audit.html">Sample report</a>
-    <a href="#me">Who I am</a>
     <a href="#call">Show me your app</a>
   </nav>
 </header>
@@ -45,19 +53,19 @@
   <div class="cover">
     <figure class="face">
       <picture>
-        <source type="image/webp" srcset="./assets/founder-800.webp 800w, ./assets/founder-1200.webp 1200w" sizes="(max-width: 800px) 100vw, 54vw">
+        <source type="image/webp" srcset="./assets/founder-800.webp 800w, ./assets/founder-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 60vw">
         <img src="./assets/founder-800.jpg" width="1200" height="1200" alt="Dovydas Savickas, arms crossed, black glasses, dark polo shirt" fetchpriority="high">
       </picture>
       <figcaption class="pen">
-        <span class="n1">That's me<i class="m arrow" aria-hidden="true"></i></span>
+        <span class="n1">I'm Dovydas<i class="m arrow" aria-hidden="true"></i></span>
         <span class="n2">From Lithuania,<br>living in the<br>Philippines</span>
       </figcaption>
     </figure>
     <div class="pitch">
-      <p>I'm Dovydas, a developer. You built an app with Lovable, Bolt, Cursor or Claude. It works for you, but you don't trust it with customers yet.</p>
-      <p><b>I check the whole app and fix two problems in 48 hours. You pay $750 when it's done.</b></p>
+      <p>Built with Lovable, Bolt, Cursor or Claude? It works, but you don't trust it with customers yet.</p>
+      <p><b>I check the whole app and fix two problems in 48 hours for $750. Not&nbsp;fixed? You&nbsp;don't&nbsp;pay.</b></p>
       <a class="go" href="#call">Show me your app</a>
-      <p class="small">Free, 20 minutes, on Google Meet. Broken is fine.</p>
+      <p class="small">Free 20-minute Google Meet</p>
     </div>
   </div>
 </section>
@@ -65,120 +73,159 @@
 <section class="break" id="break" aria-labelledby="break-title">
   <div class="wrap">
     <h2 class="pen" id="break-title">This app looks finished too. Break it.</h2>
-    <p class="lead">It's a made-up app with three holes left in on purpose. Nothing you do here leaves your browser.</p>
+    <p class="lead">I made it up. Find its holes.</p>
 
     <div class="play">
-      <div class="app" id="app">
-        <div class="bar">
-          <label class="addr"><span class="vh">Invoice number in the address</span><span id="path">proposalpad.example/invoices/</span><input id="nr" type="text" inputmode="numeric" maxlength="5" value="1041" autocomplete="off"></label>
-          <button type="button" id="next">+1</button>
+      <div class="guide" id="guide">
+        <div class="steps">
+          <p class="pen tell"><b id="count">0 of 3</b> holes found</p>
+          <ol>
+            <li id="step-invoices" class="open"><button type="button" class="pen" data-step="invoices" aria-current="step"><span>Read a stranger's bill</span></button><p>Your invoice is 1041. Now open 1042.</p></li>
+            <li id="step-plan"><button type="button" class="pen" data-step="plan"><span>Get a $99 plan for $29</span></button><p>In the address, change pro to agency. Then pay.</p></li>
+            <li id="step-writer"><button type="button" class="pen" data-step="writer"><span>Run up the AI bill</span></button><p>Log out. Then let it write.</p></li>
+          </ol>
+          <noscript><p>The app needs JavaScript. In short: change 1041 to 1042 in the address and you read a stranger's bill.</p></noscript>
         </div>
-        <div class="menu">
-          <b>ProposalPad</b>
-          <div class="tabs">
-            <button type="button" data-tab="invoices" aria-pressed="true">Invoices</button>
-            <button type="button" data-tab="plans" aria-pressed="false">Plan</button>
-            <button type="button" data-tab="writer" aria-pressed="false">AI writer</button>
-          </div>
-          <button type="button" id="session">Log out</button>
-        </div>
-        <div class="screen" id="screen">
-          <h3>Invoice 1041 <em>Paid</em></h3>
-          <dl><dt>From</dt><dd>You</dd><dt>To</dt><dd>Corner Bakery</dd><dt>For</dt><dd>Website update</dd><dt>Total</dt><dd>$640</dd></dl>
-        </div>
+        <div class="won"><div>
+          <p id="why"></p>
+          <p class="pen" id="won">That's one of the things I&nbsp;check in your app.</p>
+          <a class="go" href="#call">Now show me yours</a>
+        </div></div>
+        <p class="vh" id="live" role="status"></p>
       </div>
 
-      <div class="remarks">
-        <i class="m arrow" aria-hidden="true"></i>
-        <p class="pen remark" id="remark" aria-live="polite">Change the number in the address.</p>
-        <p class="found"><span class="pen">Holes found</span> <span class="tally" id="tally" role="img" aria-label="0 of 3"><i class="m"></i><i class="m"></i><i class="m"></i></span></p>
-        <p class="tools"><button type="button" id="another" hidden>Next hole</button>
-          <label class="switch" id="switch" hidden><input type="checkbox" id="fixed"> <span>Try it with the fixes on</span></label></p>
-        <noscript><p>The app needs JavaScript. In short: change 1041 to 1042 and you read a stranger's invoice.</p></noscript>
+      <div class="frame">
+        <div class="app" id="app" role="group" aria-label="ProposalPad, a made-up app">
+          <div class="bar">
+            <i class="dots" aria-hidden="true"></i>
+            <div class="field">
+              <label class="addr"><svg class="ic" aria-hidden="true"><use href="#i-lock"></use></svg><span class="vh" id="seg-label">Invoice number in the address</span><span class="url"><span class="host">proposalpad.example</span><span id="path">/invoices/</span></span><input id="seg" type="text" value="1041" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+              <button type="button" id="jump" class="hot">Open 1042</button>
+            </div>
+          </div>
+          <div class="side">
+            <p class="logo"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7"/><path d="M9 21V7h6.25a4.4 4.4 0 0 1 0 8.8H9"/></svg>ProposalPad</p>
+            <div class="nav">
+              <button type="button" data-tab="invoices" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-invoices"></use></svg>Invoices</button>
+              <button type="button" data-tab="plan"><svg class="ic" aria-hidden="true"><use href="#i-plan"></use></svg>Plan</button>
+              <button type="button" data-tab="writer"><svg class="ic" aria-hidden="true"><use href="#i-writer"></use></svg>AI writer</button>
+            </div>
+            <div class="me-box"><p id="user"><b>Your studio</b><small>Free plan</small></p><button type="button" id="session">Log out</button></div>
+          </div>
+          <div class="screen v-invoices" id="screen" tabindex="-1"><div class="list"><h3>Invoices</h3><ul><li><button type="button" data-nr="1041" aria-current="true"><b>Corner Bakery</b><span>$640.00</span><small>1041, 3 Mar</small><em class="pill ok">Paid</em></button></li><li><button type="button" data-nr="1037"><b>Lime Tree Yoga</b><span>$1,150.00</span><small>1037, 24 Feb</small><em class="pill">Due</em></button></li><li><button type="button" data-nr="1032"><b>Fox &amp; Daughters</b><span>$480.00</span><small>1032, 12 Feb</small><em class="pill ok">Paid</em></button></li><li><button type="button" data-nr="1026"><b>North Pier Cafe</b><span>$390.00</span><small>1026, 28 Jan</small><em class="pill ok">Paid</em></button></li><li><button type="button" data-nr="1019"><b>Corner Bakery</b><span>$220.00</span><small>1019, 15 Jan</small><em class="pill ok">Paid</em></button></li><li><button type="button" data-nr="1008"><b>Old Mill Books</b><span>$560.00</span><small>1008, 4 Jan</small><em class="pill ok">Paid</em></button></li></ul></div><div class="desk"><article class="sheet doc"><header><h3>Invoice 1041</h3><em class="pill ok">Paid</em></header><dl><div><dt>From</dt><dd><b>Your studio</b></dd></div><div><dt>To</dt><dd><b>Corner Bakery</b><br>5 Market Square</dd></div></dl><table><thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Amount</th></tr></thead><tbody><tr><td>New menu pages</td><td>4</td><td>$80</td><td>$320.00</td></tr><tr><td>Photo gallery</td><td>2</td><td>$80</td><td>$160.00</td></tr><tr><td>Opening hours</td><td>1</td><td>$80</td><td>$80.00</td></tr><tr><td>Fixes for phones</td><td>1</td><td>$80</td><td>$80.00</td></tr></tbody></table><p class="total"><span>Total</span><b>$640.00</b></p><p class="track ok"><span>Sent 3 Mar</span><i></i><span>Paid 9 Mar</span></p></article></div></div>
+        </div>
       </div>
     </div>
-
-    <p class="after">In the <a href="./sample-audit.html">sample report</a> a made-up app like this one is taken apart properly: five problems, the exact fix for each, and what it takes to go live.</p>
   </div>
+</section>
+
+<section class="real wrap" aria-labelledby="real-title">
+  <div>
+    <p>In March 2025 <a href="https://mattpalmer.io/posts/2025/05/statement-on-CVE-2025-48757/">a Replit team scanned</a> 1,645 apps from Lovable's own showcase. <b>170&nbsp;had databases open to strangers.</b></p>
+    <h2 class="pen" id="real-title">Is yours <br>one of them?</h2>
+    <p>You'd want to know before a customer does.</p>
+  </div>
+  <svg class="squares" viewBox="0 0 470 350" role="img" aria-label="1,645 small squares, one for each app. 170 of them are crossed."><pattern id="sq" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M1.5 1.5h7v7h-7z"/></pattern><path fill="url(#sq)" d="M0 0h470v350H0z"/><path class="x" d="M192.1 1.5l6.9 6.6m-1.1 -6.5l-7.1 8.2M310.8 2.3l6.8 6.1m.1 -7.4l-6.8 7.7M71.9 11.1l7.8 6.7m-1.2 -6.2l-6.9 7.3M141.6 11.1l7.6 6.8m.1 -6.8l-6.5 7.4M171.8 11l7.5 6.5m-.1 -6.5l-6.6 8M281.1 12.4l6.4 6.8m-1 -6.7l-7.1 7.2M361.6 12.3l6.8 6m-.6 -6.6l-6.3 7.3M371.7 12l7.3 6.2m-.2 -7l-6.8 7M392.2 12.5l6.2 6.6m-1.4 -7.7l-6.1 7.8M420.7 11l6.6 6.5m-.9 -6.5l-6.7 7M171.7 22.6l6.5 6.8m-.7 -6.5l-6.8 6.8M311.5 21l7.5 6.7m-.9 -7.8l-7.3 6.6M321.6 21.2l7.4 7m-.1 -6.5l-6 8M460.7 22.5l7.1 5.8m-.4 -7.2l-7 8.1M250.8 31.4l6.9 7.1m-1.3 -6.5l-6.6 7.9M291.9 32.5l7.8 6.9m0 -6.3l-7.4 7.2M432.1 31.5l7.4 5.7m-.8 -6.9l-6.8 7.7M462 31.7l7.7 6.7m-.6 -6.2l-6.7 7.4M.7 41.7l7.7 6.1m-1 -7.4l-7 8M61.4 41.6l7.2 7.1m-.9 -7.6l-7.1 7.8M190.9 42.3l7 6.1m-.6 -7.5l-6.7 7.1M200.6 41.9l6.2 5.7m-1.4 -6.4l-7.3 7.5M250.9 42.5l7.1 7m.1 -6.5l-7.3 7M372 41.2l6.5 6.4m-.8 -7.5l-6.3 7.7M421.6 42.3l7.4 6.6m-.1 -6.9l-7.1 7.7M72.2 51.3l7.3 5.9m0 -7.4l-5.9 7.9M80.7 51.5l6.3 7.1m-.6 -7.6l-6.1 6.8M462.1 51.1l6.5 5.8m-.3 -6.9l-6.1 7.9M111.2 62.5l7.8 7m.2 -7.4l-7 6.7M291.7 62.4l6.9 6.5m-.1 -7.2l-7.3 7.9M330.6 61.3l6.5 6.7m-.2 -7.1l-6.5 7.2M340.7 62.5l6.4 5.8m-.8 -6.3l-5.9 7.4M362.1 61.7l7.2 6.9m-.8 -7.2l-5.9 8.1M401 62.3l7.1 5.8m-1.3 -7.5l-6.6 7.9M421.1 61.6l6.4 7.1m-.2 -7.4l-6.7 7.2M431.6 62.2l7.4 7m-.7 -7.6l-6.7 6.7M32 71l6.2 6.5m-.5 -6.5l-7 7.7M111.2 71.3l7.4 6.9m-.7 -6.9l-7.4 8.2M120.9 71.2l7.2 7.1m-.9 -6.4l-7 7.3M191.5 72l6.8 6.8m-.6 -6.7l-6.7 8.1M301.1 72.5l6.6 6.3m-1.3 -6.6l-7.4 7.8M331.3 72l7.3 6.8m0 -6.8l-6.7 7.4M401.5 72.3l6.8 6.7m-1.3 -7.1l-7.4 7.6M1.7 82.4l7.5 7.2m-.7 -6.9l-6.6 7M41 81.7l6.8 6.3m-1 -7.7l-6.5 6.6M111.4 81.7l6.8 7.1m-1.3 -6.9l-6.1 8M151.4 81.6l7.1 7.1m-1.3 -7.5l-6.9 7.6M441 81.1l6.2 5.9m-.4 -7.7l-7.1 6.9M451.1 81.2l7.7 6m-.8 -6.8l-7.2 7M81.7 91.7l7.1 6.1m-1.2 -7.2l-6.1 7.7M201.4 91.5l7.1 6.6m-.9 -6.4l-5.9 6.7M222.1 92.3l7.1 5.6m-.1 -6.5l-7.2 7.2M282 91.4l7.1 7.2m-.8 -6.8l-6.6 7.1M352.2 91.1l7 5.9m-.1 -6.7l-6.7 7.7M370.7 92l6.9 6.1m-.2 -6.5l-7.2 8.1M192.1 102.1l6.9 7m-1 -6.6l-6.7 6.7M210.6 101.1l7.1 6m.2 -6.6l-7.1 6.9M311.4 101.8l7.5 7.1m-.9 -7.7l-7.2 7.7M331.6 101.6l7.2 6.8m.2 -6.6l-6.5 7.5M421.5 102.1l6.7 7m-.2 -6.5l-6 8M180.8 111.9l6.2 6.3m-1.3 -7.4l-6.4 7.3M291.5 111l7 6.2m-.8 -6.6l-5.9 7.7M370.8 112.5l7 5.7m-.1 -7l-6.4 6.8M411.9 112l7.2 5.7m-1 -6.5l-7.4 8.2M460.7 112l7.7 7.2m-.4 -7.8l-6.6 6.7M41.1 121.1l6.6 6.1m-.9 -7.5l-7.1 7.8M51.8 121.5l7.6 7m-.3 -7.4l-7.2 7.3M352 122.1l6.5 6.5m-.7 -6.3l-5.9 6.8M20.9 132.1l6.4 6.7m-.5 -7l-6.1 7.5M31.6 132.3l7.5 6.6m-.2 -7l-6 7.9M50.8 131.1l7.5 5.7m-.9 -7.5l-6.6 7.9M161.5 132.6l6.7 6.2m-.2 -7.8l-7 7.2M251 131.3l7.6 6.5m-.3 -7.8l-6.9 7M111.7 141.7l7.8 6.1m-1 -6.6l-6.7 7.1M180.8 141.5l6.4 6.6m-1 -7.2l-6.2 7.2M270.6 141l6.6 7.1m-.5 -6.5l-5.9 7.8M281.7 142.3l6.5 5.8m-.2 -7.7l-6.1 7.7M32 151.8l6.4 6.6m-.1 -6.7l-5.9 6.6M101.9 151.9l7.8 5.9m-.2 -7.3l-6.2 7.5M121.5 151.5l6.8 5.8m-1.3 -6.4l-6.3 7.1M161.5 152.3l7.2 5.6m-.6 -7l-6.3 7.6M211.9 152.4l6.6 6.5m0 -6.9l-7.2 7.6M270.8 151.8l6.6 6.5m-.1 -7.6l-5.8 6.8M371.9 151.4l7.6 6.3m.1 -6.5l-6.7 7M431 151.4l7.4 5.6m.1 -6.3l-6.4 8.1M51.1 161.5l6.9 6.5m-1.2 -6.3l-7.3 6.6M141.6 161.4l7.6 7.2m-.2 -7.2l-6.7 8.1M151.2 161.5l7 6.4m-.9 -6.5l-7.3 7.8M212.2 161.4l7 6.8m-.5 -7l-6.6 6.9M441.7 161.3l7.6 6.9m-.8 -7.5l-7.1 8.1M231.3 172.5l7.3 5.8m-1 -7.4l-6.2 7M330.7 171.7l6.4 5.8m-.7 -7.1l-6.2 7.3M20.9 181.2l7.8 6.6m0 -7.6l-7.1 7.6M181.8 182.4l6.5 6.9m-.1 -6.8l-7.1 7.2M201 182.3l6.8 7.2m0 -7.8l-6.2 7.5M311 182l7.2 6m-1.2 -6.9l-6.6 7M351.7 181.4l7.2 6.9m-1.2 -7.7l-6.5 6.9M431.6 181l6.3 6.8m-.9 -6.2l-6 6.6M12.2 191.8l6.5 6.1m-.9 -6.7l-6.2 7.8M51.4 191.1l6.8 5.6m-1 -6.8l-7.2 7.7M301.5 191l6.8 6.8m-.3 -7.7l-7.1 7.1M362 192.4l7.5 5.6m-.1 -7.1l-7.3 6.7M42.2 201.7l7.3 6.1m-.1 -6.9l-6.7 7.3M81.7 202.1l6.8 7.2m-1.2 -6.3l-6.1 7.3M111.9 201.7l6.3 6.9m-.3 -7.8l-7 8.2M162.1 201.3l6.2 7m.2 -7.6l-6.8 7.4M220.9 202l7.5 5.6m-.5 -7.2l-7.4 7.9M241.7 201.8l6.2 6.5m-.4 -6.9l-6.6 7.8M322 201.2l6.6 5.9m-1.3 -7.5l-6.9 7.5M451.4 201.2l6.3 6.5m-1.3 -6.5l-6.5 7.9M91.1 211.4l6.4 6.4m-.6 -7.5l-6.3 7.1M260.7 212.5l7.6 5.8m-1 -6.4l-6.7 8M321.1 211.2l7.3 6.9m.1 -7.5l-6 6.7M361.2 212.5l7.7 6.2m-.4 -6.4l-7.3 7.5M380.8 211.2l7.3 5.7m-1.2 -7.8l-6.8 7.2M.7 222.5l6.3 7.2m-1.2 -7.3l-6.3 7.2M141.3 221.6l6.4 6.2m-.3 -7.6l-7 7.6M200.8 221.2l7.4 6.6m-.7 -7.2l-6.6 7.4M241 221.5l6.5 6.2m.1 -6.7l-6 7.2M431.7 221.9l6.8 6.8m-1 -6.5l-6.1 7.6M51.9 231.9l7.5 7m-.1 -6.5l-6.6 6.9M71 232l6.6 5.9m-.1 -7.5l-6.8 7.7M120.7 231.6l6.7 6.5m-1.1 -7.6l-6.1 8.2M292.1 232.4l7.1 7m-1.3 -7.3l-7.3 7.5M21.4 241.4l7.4 6.5m-.9 -7.4l-5.9 7M60.9 242.3l7.6 6.9m-.9 -7l-7.2 6.9M71 241.2l7.6 7m-.6 -6.4l-6.2 7.1M82 241.1l6.9 6.2m-1.4 -7.2l-7.4 7.8M181.7 242.3l7.4 5.8m-.1 -7.2l-6 6.7M271.6 241.1l7.8 6.4m-.6 -6.4l-6.1 8.1M82.2 251.2l7.6 6.7m-1.1 -7.4l-7.3 7.2M90.7 251.5l7.6 6.8m-1 -7.6l-6.9 7.5M140.6 251.2l6.7 6.4m.1 -7.7l-6 7.8M191.7 252.5l6.7 7m.1 -6.2l-6.9 7.9M201.6 252.2l7.6 7.2m-.9 -6.3l-5.8 7.8M292 251.6l6.9 6.6m-.8 -7.2l-5.9 6.9M450.7 251.7l6.9 6.1m0 -7.4l-6.4 8.1M312 261l7.3 6.3m.1 -7.5l-7.4 7.6M350.8 262.6l7.5 6m-.3 -7.3l-5.8 6.6M40.8 272.3l7.8 6.9m.1 -7.5l-5.8 7.9M301.8 271.5l7.6 6.4m-1.1 -6.4l-6.3 6.7M121.6 282.2l6.9 6.9m-1.1 -7.8l-6.8 6.9M161.3 281.1l7.3 6.7m-.6 -7.5l-6.1 7.3M221.9 282.4l7.3 6.1m-.7 -6.3l-6.1 6.8M381.3 281.7l7.8 5.7m-.8 -6.9l-6.1 6.8M412.1 282.2l6.9 5.8m0 -6.5l-6.2 7.9M421 281.7l7.7 5.6m-.1 -7.1l-7.2 7.4M430.8 282.1l7.1 5.9m0 -6.5l-6.5 7.1M10.9 291.3l7.2 7m-.6 -7l-6.8 7.7M81.3 291.3l6.5 7m-1.1 -6.2l-6.6 6.9M111.3 292.5l6.6 6.8m-1.2 -6.6l-6.7 7.3M171.7 292.2l7.6 5.6m-.5 -7l-5.8 6.8M321.9 291.3l7.2 6.6m-.9 -7.5l-7.1 6.8M381.8 291.2l7.2 7m-.5 -6.5l-6.9 7.1M20.8 302.1l7 5.8m-.7 -7.2l-6.9 7.6M81 301.9l7 6.8m-.9 -6.4l-6.1 7M340.7 301.7l6.2 6.9m-1.1 -7.7l-7.1 7.6M71.9 311l6.4 5.7m-.3 -6.5l-5.9 7.2M101.6 311l6.4 5.9m-1.2 -7.3l-6.5 8M231.5 312.2l7 7m-1.4 -7.4l-6.1 6.7M291.9 312.5l6.5 7m0 -6.5l-7.2 7.1M332.2 312.1l6.6 6.3m-.6 -6.4l-6.8 6.7M381.8 311.1l7 6.4m-1 -7.8l-6.2 8M441.2 311.7l6.9 6.4m-.8 -7.2l-6.3 6.7M52.2 331.8l6.6 6m-.6 -7.6l-6.3 7.2M72.2 331.5l6.3 6.6m.1 -7l-7.3 7.8M92.1 331.1l7.1 6.9m0 -7.6l-6.9 7.3M241.1 331.7l7.7 6.2m-.7 -6.3l-6.7 7.9M261.9 331.7l6.5 6.2m-1 -7.3l-6.8 6.9M421.7 332.4l6.9 6.3m-1.2 -7.3l-7 7"/></svg>
+  <p class="pen key">1 square = 1 app</p>
+  <p class="also">Not Lovable? <a href="https://www.veracode.com/blog/2026-genai-code-security-report-ai-risk/">Veracode's tests</a>, July 2026: a security hole in about 44% of AI coding tasks.</p>
 </section>
 
 <section class="price wrap" id="price" aria-labelledby="price-title">
   <div class="price-text">
-    <p class="was small-was"><span class="vh">Crossed out: </span><s>Fixed prices, agreed in writing before work starts.</s></p>
-    <h2 class="pen" id="price-title">You pay when&nbsp;it's done.</h2>
-    <p>$750 is for my first three clients. After that it's $1,100.</p>
-    <p>Want me to fix the rest of the list too? That's one more fixed price, $1,500-$6,000. Half at the start, half when it's live. Or give the list to somebody else. It's yours.</p>
-    <p class="pen late">You get this after the work, 48 hours from the start we agree on. If I'm late, you owe nothing.<i class="m arrow" aria-hidden="true"></i></p>
+    <div>
+      <p class="was small-was"><span class="vh">Crossed out: </span><s>Simple, transparent pricing</s></p>
+      <h2 class="pen" id="price-title">Not fixed? <br>You don't <br class="wide">pay.</h2>
+      <p class="deal">First we agree what "fixed" means. You see it work in your app, then you pay.</p>
+    </div>
+    <p class="pen late">Later than 48 hours? <br>You owe nothing.</p>
+    <div class="terms">
+      <p>$750 for my first three clients, then $1,100.</p>
+      <p><b>The rest of the list:</b> another fixed price, <span class="nb">$1,500-$6,000,</span> half up front.</p>
+    </div>
   </div>
 
   <div class="bill">
-    <p class="bill-top"><b>Invoice</b> <span>Dovydas Savickas<br>dovydas@launchsprint.dev</span></p>
-    <ul>
-      <li><b>The whole app, checked.</b> Sign up, log in, pay, get what you paid for. Who can see whose data. Who can run up your AI bill.</li>
-      <li><b>The problem that annoys you, fixed.</b> You pick it.</li>
-      <li><b>The problem that worries me, fixed.</b> The most dangerous one I find.</li>
-      <li><b>Everything else on a list, worst first.</b> Written so you, your AI tool or any developer can fix it.</li>
-      <li><b>A straight answer on a second call:</b> ready for customers, or not yet.</li>
+    <p class="bill-top"><b>Invoice</b><span>Dovydas Savickas<br>dovydas@launchsprint.dev</span></p>
+    <p class="line head"><span>Description</span><span>Amount</span></p>
+    <p class="line"><span><b>48-hour check</b><small>Start agreed on the call</small></span><b>$750.00</b></p>
+    <ul class="checks">
+      <li>Can a stranger find your <b>API keys</b>?</li>
+      <li data-hole="invoices">Can one customer open <b>another customer's data</b>? <i class="pen">You just did.</i></li>
+      <li>Can anyone skip <b>the login</b>, or reach <b>the admin side</b>?</li>
+      <li>Can <b>SQL injection</b> or another attack get in through a form?</li>
+      <li data-hole="plan">Can anyone <b>change the price</b>, or pay and get nothing? <i class="pen">You just did.</i></li>
+      <li data-hole="writer">Can a stranger run up your <b>AI bill</b>? <i class="pen">You just did.</i></li>
+      <li>Is there <b>an alert</b> when it breaks, and <b>a backup</b>?</li>
     </ul>
-    <p class="sum"><span>Total</span> <strong>$750</strong></p>
-    <p class="due">Pay within 7 days.</p>
+    <ul class="gets">
+      <li><b>Two problems fixed:</b> one you pick, one I pick</li>
+      <li><b>The full list,</b> with the exact fix. <a href="./sample-audit.html">See a sample</a></li>
+      <li><b>A straight answer:</b> ready, or not yet</li>
+    </ul>
+    <div class="sum"><p><b>Total</b> Due 7 days after both fixes work</p><strong>$750</strong></div>
   </div>
 </section>
 
 <section class="me wrap" id="me" aria-labelledby="me-title">
-  <h2 class="pen" id="me-title">Six online shops run on code I work on.</h2>
   <div class="me-text">
-    <p>Since June 2021 I've been a developer on the platform behind six shops in Lithuania, Latvia and Estonia. It's still my full-time contract, so I take one app at a time.</p>
-    <p>AI writes a lot of my code too. I read every change and run the tests before it goes in.</p>
-    <p>More than 260 tickets closed there in the last 12 months. Look me up on <a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> and <a href="https://github.com/dagas19">GitHub</a>.</p>
+    <h2 class="pen" id="me-title">Six online shops run on&nbsp;code I work on.</h2>
+    <p>In Lithuania, Latvia and Estonia, since&nbsp;2021. <span class="nb">Full-time,</span> so one app at a time.</p>
   </div>
-  <ul class="crossed" aria-label="Things crossed off there">
-    <li><s>Leasing contracts stuck on "pending"</s> <span class="pen">Fixed. Orders recovered.</span></li>
-    <li><s>Users could see other customers' orders</s> <span class="pen">Closed.</span></li>
-    <li><s>The way back from the payment page is broken</s> <span class="pen">Fixed.</span></li>
-    <li><s>Check payments, jobs and alerts before Black Friday</s> <span class="pen">Done. Top risks became fix tickets.</span></li>
+  <div class="me-text">
+    <p>Supabase and Stripe? I built a demo app on both, five holes included, and wrote <a href="./sample-audit.html">the full report</a>. Not for a paying client yet.</p>
+    <p class="look"><a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> <a href="https://github.com/dagas19">GitHub</a></p>
+  </div>
+  <ul class="crossed" aria-label="Problems I fixed there">
+    <li><span><s>Leasing contracts stuck on "pending"</s></span> <span class="pen">Fixed. Orders recovered.</span></li>
+    <li><span><s>Users could see other customers'&nbsp;orders</s></span> <span class="pen">Fixed.</span></li>
   </ul>
 </section>
 
 <section class="ask wrap" id="questions" aria-labelledby="ask-title">
   <h2 class="pen" id="ask-title">Fair questions</h2>
   <dl>
-    <div><dt>Do you have reviews?</dt><dd>Not for this, not yet. You'd be one of my first three clients. That's why it's $750, and why you pay at the end.</dd></div>
-    <div><dt>Have you done Supabase and Stripe?</dt><dd>Not for a paying client. My payment work is on online shops. So I built a small app on both, put five mistakes in it and wrote <a href="./sample-audit.html">the full report</a>. That's what you'd get.</dd></div>
-    <div><dt>Lovable checks security for free.</dt><dd>Run it first, it's useful. It reads your code and settings. I also sign up as two different customers, pay, and see what really happens.</dd></div>
-    <div><dt>Will you tell me to rebuild everything?</dt><dd>I work with what you have. If one part has to go, I tell you which one and why before I touch it.</dd></div>
-    <div><dt>Is my code safe with you?</dt><dd>You invite me from your own account and remove me when you like. I never ask for passwords or live keys. I ask before I use AI on your code. An NDA is fine.</dd></div>
-    <div><dt>What if you find something huge?</dt><dd>$750 stays $750. I tell you what the rest would cost, and you can stop there.</dd></div>
+    <div><dt>Any reviews?</dt><dd>Not yet. That's why you pay at the end.</dd></div>
+    <div><dt>Is my code safe with you?</dt><dd>You invite me, and remove me when you like. No&nbsp;passwords, no live keys, no&nbsp;AI without asking.</dd></div>
+    <div><dt>What if it's worse than we think?</dt><dd>$750 stays $750. I&nbsp;work with what you have. You can stop there.</dd></div>
   </dl>
 </section>
 
 <section class="call" id="call" aria-labelledby="call-title">
   <div class="wrap">
     <div class="call-text">
-      <h2 class="pen" id="call-title">Show me<br>your app.</h2>
-      <p class="lead">A free 20-minute Google Meet. You share your screen and click through it. I tell you what I'd check first, and if you need me at all. If you do: two problems fixed in 48 hours, $750, paid when it's done.</p>
-      <div class="here">
-        <picture>
-          <source type="image/webp" srcset="./assets/founder-400.webp">
-          <img src="./assets/founder-400.jpg" width="400" height="400" alt="Dovydas Savickas">
-        </picture>
-        <p><b>Dovydas Savickas</b><br><span id="clock">Las Piñas, Philippines, UTC+8.</span><br>Morning in Europe is my afternoon. Evening in the US is my morning.</p>
-      </div>
+      <h2 class="pen" id="call-title">Show me<br>your <br class="wide">app.</h2>
+      <p>Free, 20 minutes. I&nbsp;tell you what I'd check first, and if you need me at all.</p>
+      <p class="pen any">Any time works.<br>Day or night.</p>
     </div>
 
     <div class="call-form" id="call-form">
+      <p class="reply"><b>Came from my email?</b> Just reply with two times that suit you.</p>
       <div class="fields">
-        <label>Link to your app <input id="f-link" type="text" inputmode="url" autocomplete="url" placeholder="yourapp.com"></label>
-        <label>What is stuck? <textarea id="f-stuck" rows="2" placeholder="People pay and nothing unlocks"></textarea></label>
+        <fieldset id="taps" aria-describedby="e-stuck">
+          <legend><span class="label-row">What is stuck? <span class="hint">Tap all that fit</span></span></legend>
+          <label class="tap"><input type="checkbox" value="Works in the preview, not live">Works in the preview, not live</label>
+          <label class="tap"><input type="checkbox" value="They paid, nothing unlocked">They paid, nothing unlocked</label>
+          <label class="tap"><input type="checkbox" value="Every fix breaks something else">Every fix breaks something else</label>
+          <label class="tap"><input type="checkbox" value="Not sure, just nervous">Not sure, just nervous</label>
+          <input id="f-stuck" type="text" aria-label="Anything else, optional" placeholder="Anything else? (optional)">
+          <p class="err" id="e-stuck"></p>
+        </fieldset>
+        <div>
+          <label for="f-link">Link to your app</label>
+          <input id="f-link" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="yourapp.com">
+        </div>
         <fieldset>
-          <legend>Two times that suit you</legend>
-          <label><span class="vh">First time</span><input id="f-t1" type="datetime-local"><small id="h-t1"></small></label>
-          <label><span class="vh">Second time</span><input id="f-t2" type="datetime-local"><small id="h-t2"></small></label>
+          <legend><span class="label-row">Two times that suit you <span class="hint" id="zone"></span></span></legend>
+          <div class="pair"><select id="f-d1" aria-label="First day" aria-describedby="zone e-t1"><option value="">Day</option></select><select id="f-h1" aria-label="First time" aria-describedby="zone e-t1"><option value="">Time</option></select><p class="err" id="e-t1"></p></div>
+          <div class="pair"><select id="f-d2" aria-label="Second day" aria-describedby="zone e-t2"><option value="">Day</option></select><select id="f-h2" aria-label="Second time" aria-describedby="zone e-t2"><option value="">Time</option></select><p class="err" id="e-t2"></p></div>
         </fieldset>
       </div>
-      <p class="send"><a class="go" id="send" href="mailto:dovydas@launchsprint.dev?subject=20-minute%20call%20about%20my%20app&amp;body=Hi%20Dovydas%2C%0D%0A%0D%0AI%27d%20like%20to%20show%20you%20my%20app%20on%20a%2020-minute%20Google%20Meet.%0D%0A%0D%0AApp%3A%20%0D%0AWhat%20is%20stuck%3A%20%0D%0A%0D%0ATwo%20times%20that%20suit%20me%20(and%20my%20city)%3A%0D%0A1.%20%0D%0A2.%20%0D%0A">Ask for the call</a></p>
-      <p class="how">This opens an email to me with your answers in it. You press send. I write back with a time and the Meet link, usually within a day.</p>
-      <p class="how">No mail app? <a id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dovydas@launchsprint.dev&amp;su=20-minute%20call%20about%20my%20app">Use Gmail</a><span class="copy"> or <button type="button" id="copy">copy the text</button></span> and send it to <a class="mail" href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a>. Don't like calls? Just write what is stuck.</p>
+      <p class="send"><a class="go" id="send" href="mailto:dovydas@launchsprint.dev?subject=20-minute%20call%20about%20my%20app&amp;body=Hi%20Dovydas%2C%0D%0A%0D%0AI%27d%20like%20to%20show%20you%20my%20app%20on%20a%2020-minute%20Google%20Meet.%0D%0A%0D%0AApp%3A%20%0D%0A%0D%0AWhat%20is%20stuck%20(keep%20what%20fits)%3A%0D%0A-%20Works%20in%20the%20preview%2C%20not%20live%0D%0A-%20They%20paid%2C%20nothing%20unlocked%0D%0A-%20Every%20fix%20breaks%20something%20else%0D%0A-%20Not%20sure%2C%20just%20nervous%0D%0A%0D%0ATwo%20times%20that%20suit%20me%2C%20in%20my%20time%20zone%20(city)%3A%0D%0A1.%20%0D%0A2.%20%0D%0A">Ask for the call</a></p>
+      <div class="how">
+        <p class="before">This opens an email. Press send, and I reply with the Meet link, usually within a day.</p>
+        <p class="pen ready">Your email is ready.<br>Now press send in it.</p>
+        <p><span class="before">No mail app?</span><span class="ready">Nothing opened?</span> <a id="gmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=dovydas@launchsprint.dev&amp;su=20-minute%20call%20about%20my%20app" target="_blank" rel="noopener">Use Gmail</a><span class="copy"> or <button type="button" id="copy">copy the text</button></span>. My address is <a class="mail" href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a></p>
+      </div>
       <p class="vh" id="said" role="status"></p>
     </div>
   </div>
@@ -188,13 +235,11 @@
 
 <footer>
   <div class="wrap">
-    <p><b>Dovydas Savickas</b>, Las Piñas, Philippines. EU citizen from Lithuania.</p>
-    <p class="links"><a href="mailto:dovydas@launchsprint.dev">dovydas@launchsprint.dev</a> <a href="https://www.linkedin.com/in/dovydas-savickas-5a47571a8">LinkedIn</a> <a href="https://github.com/dagas19">GitHub</a> <a href="./sample-audit.html">Sample report</a></p>
-    <p>An AI wrote the first version of this page. I didn't like it and made it start again. The crossed-out headlines are from the first one.</p>
-    <p>The check is a careful look by a working developer, not a certified security test.</p>
+    <p><b>Dovydas Savickas</b> Launch Sprint</p>
+    <p>A careful check, not a certified security test.</p>
   </div>
 </footer>
 
-<script src="./app.js"></script>
+<script src="./app.js?v=4"></script>
 </body>
 </html>
